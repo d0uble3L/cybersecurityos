@@ -156,7 +156,7 @@ No model was jailbroken. No CVE was exploited. Every component passed its own re
 
 That's why the most useful thing a security function can do isn't to slow AI adoption down. It's to provide **paved roads**: an approved agent framework with identity built in, a tool gateway that every agent routes through, a retrieval layer that enforces permissions by default, and a clear rule for which actions need a human. When the secure path is also the fastest path, engineers take it.
 
-{{< cta eyebrow="For engineering and security leaders" title="Shipping agents faster than anyone can review them?" button="Book a call →" url="https://calendly.com/cybershieldacademy?utm_source=cybersecurityos&utm_medium=blog&utm_campaign=ai-native-security-architecture&utm_content=mid-leader" secondary="See vCISO plans" secondaryURL="https://cybersecurityos.gumroad.com/l/cybershield-vciso?utm_source=cybersecurityos&utm_medium=blog&utm_campaign=ai-native-security-architecture&utm_content=mid-leader" >}}
+{{< cta eyebrow="For engineering and security leaders" title="Shipping agents faster than anyone can review them?" button="Book a call →" url="https://calendly.com/cybersecurityos?utm_source=cybersecurityos&utm_medium=blog&utm_campaign=ai-native-security-architecture&utm_content=mid-leader" secondary="See vCISO plans" secondaryURL="https://cybersecurityos.gumroad.com/l/cybershield-vciso?utm_source=cybersecurityos&utm_medium=blog&utm_campaign=ai-native-security-architecture&utm_content=mid-leader" >}}
 If your team is connecting agents, MCP servers, and internal APIs and nobody owns the security of the whole system, that's the gap a vCISO fills. Book a call and we'll talk through where your biggest blast radius is and what to fix first.
 {{< /cta >}}
 
@@ -217,7 +217,7 @@ That gap won't close on its own, and it won't be closed by people who only under
 
 Pick the path that fits where you are.
 
-{{< cta eyebrow="If you're securing AI at your company" title="Get a second set of eyes on your agent architecture" button="Book a call →" url="https://calendly.com/cybershieldacademy?utm_source=cybersecurityos&utm_medium=blog&utm_campaign=ai-native-security-architecture&utm_content=end-leader" secondary="See vCISO plans" secondaryURL="https://cybersecurityos.gumroad.com/l/cybershield-vciso?utm_source=cybersecurityos&utm_medium=blog&utm_campaign=ai-native-security-architecture&utm_content=end-leader" >}}
+{{< cta eyebrow="If you're securing AI at your company" title="Get a second set of eyes on your agent architecture" button="Book a call →" url="https://calendly.com/cybersecurityos?utm_source=cybersecurityos&utm_medium=blog&utm_campaign=ai-native-security-architecture&utm_content=end-leader" secondary="See vCISO plans" secondaryURL="https://cybersecurityos.gumroad.com/l/cybershield-vciso?utm_source=cybersecurityos&utm_medium=blog&utm_campaign=ai-native-security-architecture&utm_content=end-leader" >}}
 CyberSHIELD vCISO gives startups and SMBs security leadership without a full-time hire: a risk assessment, a 90-day roadmap, and ongoing guidance as your AI footprint grows. Start with a call about what you're building.
 {{< /cta >}}
 
