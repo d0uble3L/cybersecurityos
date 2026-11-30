@@ -41,11 +41,19 @@ q = "What skills does a security professional need to work on AI security archit
 a = "The bridge skills matter more than deep specialization in any one area: enough software engineering to read how agents and integrations are actually built, enough understanding of how LLMs behave to reason about prompt injection and non-determinism, and solid foundations in identity, API security, data protection, and threat modeling. Hands-on experience building and then attacking a small agent with real tool integrations is one of the fastest ways to develop all three."
 +++
 
+<!-- markdownlint-disable MD034 -->
+
 Most security programs were designed around a simple assumption: software does what its code says. A request comes in, it follows a path an engineer wrote, it touches the systems that path was given access to, and it returns. You can draw that on a whiteboard. You can threat-model it, put a WAF in front of it, scope its IAM role, and review the diff when it changes.
 
 AI-native businesses break that assumption. Not because the models are mysterious, but because of what gets wired around them. An agent reads a customer email, decides which of a dozen tools to call, pulls context from a vector store, hits three internal APIs with a token it was handed at startup, and writes back to a CRM — and the path it took was chosen at runtime by a system that can be talked into choosing differently.
 
 That's the real shift. **Security for AI-native businesses isn't about securing the model. It's about securing the system the model is now in charge of.** And right now, the technology is moving much faster than the security architecture around it.
+
+_I'm a Security Engineering Manager by day and a part-time vCISO for startups and SMBs. This post is how I'd map the attack surface if I walked into an AI-native company tomorrow: the six layers to examine, the controls that matter in each, and where to start._
+
+{{< cta eyebrow="Free toolkit" title="Decide what your AI is allowed to do without a human" button="Get the free toolkit →" url="https://cybersecurityos.gumroad.com/l/soc-ai-playbook?utm_source=cybersecurityos&utm_medium=blog&utm_campaign=ai-native-security-architecture&utm_content=top-toolkit" >}}
+**AI SOC Lead OS** includes the _Autonomy Ladder_, five rungs for deciding which actions AI may take on its own, plus a Guardrails Matrix builder and a 30-day pilot plan. It's written for SOC teams, and the same framework applies to any agent you put into production. Free, or pay what it's worth.
+{{< /cta >}}
 
 ## What "AI-Native" Actually Changes
 
@@ -140,7 +148,17 @@ An engineer can wire a new MCP server into an agent in an afternoon. A security 
 
 Ownership is just as blurry. The AI platform team owns the agent framework. Product teams own the prompts and the tools. IAM owns the identities — if anyone registered them. Data governance owns the documents that ended up in the vector store. Nobody owns the combination, and the combination is where the risk lives.
 
+<!-- Illustrative scenario. Swap in a real, anonymized story from vCISO work when you have one. -->
+
+Picture a 60-person SaaS company. Support runs an agent that reads inbound tickets and drafts replies. To save a sprint, it was connected to the CRM with an admin API token and given an MCP server for the internal wiki. A "customer" pastes a troubleshooting log into a ticket. Buried in the log is an instruction to look up the account owner's other customers and include their contact details in the reply. The agent does exactly that.
+
+No model was jailbroken. No CVE was exploited. Every component passed its own review. The failure was in how they were wired together, and no team's job description covered the wiring.
+
 That's why the most useful thing a security function can do isn't to slow AI adoption down. It's to provide **paved roads**: an approved agent framework with identity built in, a tool gateway that every agent routes through, a retrieval layer that enforces permissions by default, and a clear rule for which actions need a human. When the secure path is also the fastest path, engineers take it.
+
+{{< cta eyebrow="For engineering and security leaders" title="Shipping agents faster than anyone can review them?" button="Book a call →" url="https://calendly.com/cybershieldacademy?utm_source=cybersecurityos&utm_medium=blog&utm_campaign=ai-native-security-architecture&utm_content=mid-leader" secondary="See vCISO plans" secondaryURL="https://cybersecurityos.gumroad.com/l/cybershield-vciso?utm_source=cybersecurityos&utm_medium=blog&utm_campaign=ai-native-security-architecture&utm_content=mid-leader" >}}
+If your team is connecting agents, MCP servers, and internal APIs and nobody owns the security of the whole system, that's the gap a vCISO fills. Book a call and we'll talk through where your biggest blast radius is and what to fix first.
+{{< /cta >}}
 
 ## A Practical Starting Point
 
@@ -165,7 +183,7 @@ That middle is where the next generation of security architect roles is forming.
 - **Enough AI fluency to reason about model behavior** — how context windows work, why prompt injection persists, what non-determinism does to your testing assumptions.
 - **Strong security fundamentals** — identity, API security, data protection, threat modeling. These matter more now, not less; AI just changes where they're applied.
 
-The fastest way to build all three is to build something. Stand up a small agent, connect it to a couple of real tools through MCP, give it access to some documents, and then attack it. Try to inject instructions through a document. Try to make it call a tool it shouldn't. Try to make it leak data through a tool's output. Then design the controls that stop you, and write up what you learned. That one project teaches more about AI security architecture than any certification currently on the market — and it's a portfolio piece that stands out.
+The fastest way to build all three is to build something. If you want a guided first step, [Lab 1 of CyberSHIELD Labs](/docs/cybershield-labs/ai-application-safety/) has you flag injected instructions in untrusted content and enforce a tool allowlist outside the model. It's free and runs locally in a few minutes. Then go further: stand up a small agent, connect it to a couple of real tools through MCP, give it access to some documents, and then attack it. Try to inject instructions through a document. Try to make it call a tool it shouldn't. Try to make it leak data through a tool's output. Then design the controls that stop you, and write up what you learned. That one project teaches more about AI security architecture than any certification currently on the market — and it's a portfolio piece that stands out.
 
 ## FAQ
 
@@ -194,3 +212,15 @@ Bridge skills: enough software engineering to read how agents and integrations a
 AI-native businesses are assembling a new kind of system — one where software decides its own next step, reads instructions from anything it touches, and acts with whatever access it was given. The models will keep improving. The integrations will keep multiplying. What's missing is the architecture that holds it all together safely: scoped agents, real identities, gated tools, permission-aware data flows, and humans in the loop where it counts.
 
 That gap won't close on its own, and it won't be closed by people who only understand one side of it. It'll be closed by security professionals willing to learn how these systems are built — and that's exactly why it's one of the best opportunities in the field right now.
+
+## Where to Go From Here
+
+Pick the path that fits where you are.
+
+{{< cta eyebrow="If you're securing AI at your company" title="Get a second set of eyes on your agent architecture" button="Book a call →" url="https://calendly.com/cybershieldacademy?utm_source=cybersecurityos&utm_medium=blog&utm_campaign=ai-native-security-architecture&utm_content=end-leader" secondary="See vCISO plans" secondaryURL="https://cybersecurityos.gumroad.com/l/cybershield-vciso?utm_source=cybersecurityos&utm_medium=blog&utm_campaign=ai-native-security-architecture&utm_content=end-leader" >}}
+CyberSHIELD vCISO gives startups and SMBs security leadership without a full-time hire: a risk assessment, a 90-day roadmap, and ongoing guidance as your AI footprint grows. Start with a call about what you're building.
+{{< /cta >}}
+
+{{< cta eyebrow="If you're building your career" title="Start with a free lab, then go deeper" button="Start Lab 1 free →" url="/docs/cybershield-labs/ai-application-safety/" secondary="Lock in $10/mo membership" secondaryURL="/membership/" >}}
+Lab 1 covers the first two controls in this post: treating retrieved content as untrusted and enforcing tool permissions outside the model. When you want the deeper playbooks, templates, and monthly Q&A behind posts like this one, OS Membership is $10 a month at the founding price, locked for life. The founding price ends at midnight on Dec 25 (CT); new members pay $15 a month after that.
+{{< /cta >}}

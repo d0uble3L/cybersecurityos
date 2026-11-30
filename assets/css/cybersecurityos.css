@@ -3166,3 +3166,55 @@ article.pa4-ns {
 .os-store-cta {
   color: var(--os-text-dim);
 }
+
+/* ─── In-post CTA callout (layouts/shortcodes/cta.html) ─── */
+.os-cta {
+  margin: 2.25rem 0;
+  padding: 1.4rem 1.5rem;
+  background: var(--os-bg-surface);
+  border: 1px solid var(--os-border);
+  border-left: 3px solid var(--os-green);
+  border-radius: var(--os-radius-md);
+}
+.os-cta-eyebrow {
+  font-family: var(--os-font-mono);
+  font-size: 0.68rem;
+  color: var(--os-green) !important;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  margin: 0 0 0.4rem !important;
+}
+.os-cta-title {
+  font-family: var(--os-font-body);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--os-text) !important;
+  line-height: 1.35;
+  margin: 0 0 0.6rem !important;
+}
+.os-cta-body {
+  color: var(--os-text-muted);
+  font-size: 0.95rem;
+}
+.os-cta-body p:last-child {
+  margin-bottom: 0;
+}
+.os-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1.1rem;
+}
+/* Undo .os-prose link underline on buttons */
+.os-prose .os-cta a.os-btn {
+  border-bottom-width: 1px;
+}
+.os-prose .os-cta a.os-btn-primary {
+  border-color: var(--os-green);
+}
+.os-prose .os-cta a.os-btn-ghost {
+  border-color: var(--os-border-bright);
+}
+.os-prose .os-cta a.os-btn-ghost:hover {
+  border-color: var(--os-border-green);
+}
