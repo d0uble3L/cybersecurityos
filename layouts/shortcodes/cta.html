@@ -1,0 +1,24 @@
+{{/*
+  cta — in-post callout box with one primary action and an optional secondary one.
+
+  Usage:
+    {{< cta eyebrow="Free toolkit" title="Headline" button="Get it →" url="https://..."
+            secondary="Other option" secondaryURL="/membership/" >}}
+    Body copy in **Markdown**.
+    {{< /cta >}}
+
+  External URLs (http/https) open in a new tab; site-relative URLs stay in the tab.
+*/}}
+{{- $url := .Get "url" -}}
+{{- $url2 := .Get "secondaryURL" -}}
+<aside class="os-cta"{{ with .Get "title" }} aria-label="{{ . }}"{{ end }}>
+  {{- with .Get "eyebrow" }}<p class="os-cta-eyebrow">// {{ . }}</p>{{ end }}
+  {{- with .Get "title" }}<p class="os-cta-title">{{ . }}</p>{{ end }}
+  {{- with .Inner }}<div class="os-cta-body">{{ . | $.Page.RenderString (dict "display" "block") }}</div>{{ end }}
+  <div class="os-cta-actions">
+    <a class="os-btn os-btn-primary" href="{{ $url }}"{{ if hasPrefix $url "http" }} target="_blank" rel="noopener"{{ end }}>{{ .Get "button" }}</a>
+    {{- with $url2 }}
+    <a class="os-btn os-btn-ghost" href="{{ . }}"{{ if hasPrefix . "http" }} target="_blank" rel="noopener"{{ end }}>{{ $.Get "secondary" }}</a>
+    {{- end }}
+  </div>
+</aside>
