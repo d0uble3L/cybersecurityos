@@ -69,6 +69,24 @@ author = "Michael Tayo"
   price = "$9"
   url = "https://cybersecurityos.gumroad.com/l/ai-prompt-cybersecurity-guide"
 
+[[params.storeProducts]]
+  name = "Threat Model Copilot"
+  blurb = "A Claude-powered first-pass threat model for every design doc."
+  price = "From $79"
+  url = "https://cybersecurityos.gumroad.com/l/threat-model-copilot"
+
+[[params.storeProducts]]
+  name = "Family Voice Shield"
+  blurb = "A simple family plan to stop AI voice-clone scams."
+  price = "From $19"
+  url = "https://cybersecurityos.gumroad.com/l/family-voice-shield"
+
+[[params.storeProducts]]
+  name = "Connected App Audit Kit"
+  blurb = "Find and fix OAuth app sprawl in Google Workspace and Microsoft 365."
+  price = "From $49"
+  url = "https://cybersecurityos.gumroad.com/l/connected-app-audit-kit"
+
 # Homepage telemetry panel (layouts/partials/func/GetHomeStats.html).
 # Live numbers are fetched from these feeds on every build; the deploy
 # workflow rebuilds daily so they stay current.
