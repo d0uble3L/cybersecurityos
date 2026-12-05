@@ -22,19 +22,19 @@ Most security teams can't review every design before it ships. Threat Model Copi
 
 ### Tiers
 
-| Included | Core ($79) | Pro ($149) |
-| --- | :---: | :---: |
-| Start Here guide | ✓ | ✓ |
-| Design Intake Template | ✓ | ✓ |
-| Claude Project Instructions | ✓ | ✓ |
-| Prompt Chain | ✓ | ✓ |
-| Pattern Library: Core (patterns 1–10) | ✓ | ✓ |
-| Worked Example | ✓ | ✓ |
-| Threat Model Register (tracker) | ✓ | ✓ |
-| Pattern Library: Pro (patterns 11–25, including LLM/RAG and AI agents) | | ✓ |
-| Rollout Playbook | | ✓ |
-| Ticket Templates | | ✓ |
-| Coverage Tracker | | ✓ |
+| Included                                                               | Core ($79) | Pro ($149) |
+| ---------------------------------------------------------------------- | :--------: | :--------: |
+| Start Here guide                                                       |     ✓      |     ✓      |
+| Design Intake Template                                                 |     ✓      |     ✓      |
+| Claude Project Instructions                                            |     ✓      |     ✓      |
+| Prompt Chain                                                           |     ✓      |     ✓      |
+| Pattern Library: Core (patterns 1–10)                                  |     ✓      |     ✓      |
+| Worked Example                                                         |     ✓      |     ✓      |
+| Threat Model Register (tracker)                                        |     ✓      |     ✓      |
+| Pattern Library: Pro (patterns 11–25, including LLM/RAG and AI agents) |            |     ✓      |
+| Rollout Playbook                                                       |            |     ✓      |
+| Ticket Templates                                                       |            |     ✓      |
+| Coverage Tracker                                                       |            |     ✓      |
 
 ### Formats
 

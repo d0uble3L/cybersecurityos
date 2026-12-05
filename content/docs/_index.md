@@ -24,11 +24,11 @@ This documentation covers open-source tools developed and maintained by Cybersec
 
 Paid, Claude-powered kits from the [CybersecurityOS store](https://store.cybersecurityos.net/). These are not open source: they're sold on Gumroad and licensed to the buyer. [Overview →](/docs/toolkits/)
 
-| Toolkit | Tiers | Description |
-| --- | --- | --- |
-| [Threat Model Copilot](/docs/toolkits/threat-model-copilot/) · [Get it ↗](https://cybersecurityos.gumroad.com/l/threat-model-copilot) | Core · Pro | A first-pass threat model for every design doc: design intake, AI threat model, risk-routed review |
-| [Family Voice Shield](/docs/toolkits/family-voice-shield/) · [Get it ↗](https://cybersecurityos.gumroad.com/l/family-voice-shield) | Family · Family Plus | A family plan, scripts and an AI planner to stop voice-clone scams |
-| [Connected App Audit Kit](/docs/toolkits/connected-app-audit-kit/) · [Get it ↗](https://cybersecurityos.gumroad.com/l/connected-app-audit-kit) | Core · Pro | Find and fix OAuth app sprawl in Google Workspace and Microsoft 365 |
+| Toolkit                                                                                                                                         | Tiers                | Description                                                                                        |
+| ----------------------------------------------------------------------------------------------------------------------------------------------- | -------------------- | -------------------------------------------------------------------------------------------------- |
+| [Threat Model Copilot](/docs/toolkits/threat-model-copilot/) · [Get it ↗](https://cybersecurityos.gumroad.com/l/threat-model-copilot)          | Core · Pro           | A first-pass threat model for every design doc: design intake, AI threat model, risk-routed review |
+| [Family Voice Shield](/docs/toolkits/family-voice-shield/) · [Get it ↗](https://cybersecurityos.gumroad.com/l/family-voice-shield)             | Family · Family Plus | A family plan, scripts and an AI planner to stop voice-clone scams                                 |
+| [Connected App Audit Kit](/docs/toolkits/connected-app-audit-kit/) · [Get it ↗](https://cybersecurityos.gumroad.com/l/connected-app-audit-kit) | Core · Pro           | Find and fix OAuth app sprawl in Google Workspace and Microsoft 365                                |
 
 ---
 

@@ -22,20 +22,20 @@ A scammer can copy someone's voice from a short clip and call a relative, crying
 
 ### Tiers
 
-| Included | Family (from $19) | Family Plus ($39) |
-| --- | :---: | :---: |
-| Start Here guide | ✓ | ✓ |
-| How These Scams Work | ✓ | ✓ |
-| Family Verification Plan (workbook) | ✓ | ✓ |
-| Claude Family Safety Planner | ✓ | ✓ |
-| What to Say: Scripts | ✓ | ✓ |
-| First-Hour Emergency Card | ✓ | ✓ |
-| Family Callback List (spreadsheet) | ✓ | ✓ |
-| Account Lockdown Guide and checklist | | ✓ |
-| Shrink Your Exposure | | ✓ |
-| Printable Cards (wallet, fridge, large print) | | ✓ |
-| Family Drill Kit | | ✓ |
-| Caregiver and Multi-Household Plan | | ✓ |
+| Included                                      | Family (from $19) | Family Plus ($39) |
+| --------------------------------------------- | :---------------: | :---------------: |
+| Start Here guide                              |         ✓         |         ✓         |
+| How These Scams Work                          |         ✓         |         ✓         |
+| Family Verification Plan (workbook)           |         ✓         |         ✓         |
+| Claude Family Safety Planner                  |         ✓         |         ✓         |
+| What to Say: Scripts                          |         ✓         |         ✓         |
+| First-Hour Emergency Card                     |         ✓         |         ✓         |
+| Family Callback List (spreadsheet)            |         ✓         |         ✓         |
+| Account Lockdown Guide and checklist          |                   |         ✓         |
+| Shrink Your Exposure                          |                   |         ✓         |
+| Printable Cards (wallet, fridge, large print) |                   |         ✓         |
+| Family Drill Kit                              |                   |         ✓         |
+| Caregiver and Multi-Household Plan            |                   |         ✓         |
 
 ### Formats
 

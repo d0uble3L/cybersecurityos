@@ -13,11 +13,11 @@ These are paid kits from the [CybersecurityOS store](https://store.cybersecurity
 - Comes in **two formats** in one download: Notion (Markdown + CSV) and Google Docs (DOCX + XLSX)
 - Has **two tiers**: a core kit and a larger version for teams or families who want more
 
-| Toolkit | For | Tiers | Get it |
-| --- | --- | --- | --- |
-| [Threat Model Copilot](/docs/toolkits/threat-model-copilot/) | Security engineering and AppSec leaders | Core $79 · Pro $149 | [Gumroad ↗](https://cybersecurityos.gumroad.com/l/threat-model-copilot) |
-| [Family Voice Shield](/docs/toolkits/family-voice-shield/) | Families, parents and grandparents | Family from $19 · Family Plus $39 | [Gumroad ↗](https://cybersecurityos.gumroad.com/l/family-voice-shield) |
-| [Connected App Audit Kit](/docs/toolkits/connected-app-audit-kit/) | IT and security leads at small and mid-sized companies | Core $49 · Pro $99 | [Gumroad ↗](https://cybersecurityos.gumroad.com/l/connected-app-audit-kit) |
+| Toolkit                                                            | For                                                    | Tiers                             | Get it                                                                      |
+| ------------------------------------------------------------------ | ------------------------------------------------------ | --------------------------------- | --------------------------------------------------------------------------- |
+| [Threat Model Copilot](/docs/toolkits/threat-model-copilot/)       | Security engineering and AppSec leaders                | Core $79 · Pro $149               | [Gumroad ↗](https://cybersecurityos.gumroad.com/l/threat-model-copilot)    |
+| [Family Voice Shield](/docs/toolkits/family-voice-shield/)         | Families, parents and grandparents                     | Family from $19 · Family Plus $39 | [Gumroad ↗](https://cybersecurityos.gumroad.com/l/family-voice-shield)     |
+| [Connected App Audit Kit](/docs/toolkits/connected-app-audit-kit/) | IT and security leads at small and mid-sized companies | Core $49 · Pro $99                | [Gumroad ↗](https://cybersecurityos.gumroad.com/l/connected-app-audit-kit) |
 
 ### Using a kit
 

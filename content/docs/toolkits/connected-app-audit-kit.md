@@ -22,19 +22,19 @@ Every "Sign in with Google" and every Microsoft "Accept" can give an app ongoing
 
 ### Tiers
 
-| Included | Core ($49) | Pro ($99) |
-| --- | :---: | :---: |
-| Start Here guide | ✓ | ✓ |
-| Export Guide: Google Workspace and Microsoft 365 | ✓ | ✓ |
-| Risk Scoring Rubric | ✓ | ✓ |
-| Claude Analyzer Instructions | ✓ | ✓ |
-| Remediation Runbook | ✓ | ✓ |
-| Connected App Inventory (tracker) | ✓ | ✓ |
-| Beyond Google and Microsoft: Slack, GitHub and Salesforce | | ✓ |
-| Prevention Settings | | ✓ |
-| Policy Template: third-party app and AI tool connections | | ✓ |
-| Communication Templates | | ✓ |
-| Quarterly Review and Executive Summary, with review log | | ✓ |
+| Included                                                  | Core ($49) | Pro ($99) |
+| --------------------------------------------------------- | :--------: | :-------: |
+| Start Here guide                                          |     ✓      |     ✓     |
+| Export Guide: Google Workspace and Microsoft 365          |     ✓      |     ✓     |
+| Risk Scoring Rubric                                       |     ✓      |     ✓     |
+| Claude Analyzer Instructions                              |     ✓      |     ✓     |
+| Remediation Runbook                                       |     ✓      |     ✓     |
+| Connected App Inventory (tracker)                         |     ✓      |     ✓     |
+| Beyond Google and Microsoft: Slack, GitHub and Salesforce |            |     ✓     |
+| Prevention Settings                                       |            |     ✓     |
+| Policy Template: third-party app and AI tool connections  |            |     ✓     |
+| Communication Templates                                   |            |     ✓     |
+| Quarterly Review and Executive Summary, with review log   |            |     ✓     |
 
 ### Formats
 
