@@ -168,7 +168,7 @@ If you're responsible for securing an AI-native environment, start here:
 2. **Draw the blast radius.** For each agent, ask: if this agent's next decision were controlled by an attacker, what is the worst thing it could do with what it can reach today?
 3. **Fix identity first.** Unique identities, short-lived credentials, no borrowed human tokens. It's the highest-leverage control on this list.
 4. **Put a gateway between agents and tools.** One place to enforce allowlists, scope permissions, and log every call.
-5. **Gate irreversible actions.** Decide which actions need a human approval and enforce it outside the model.
+5. **Gate irreversible actions.** Decide which actions need a human approval and enforce it outside the model. The [four-level autonomy model](/posts/ai-devsecops/enterprise-agentic-security-architecture/#5-establish-an-agent-risk-and-autonomy-framework) in my enterprise agentic security architecture post is one way to make that call per action.
 6. **Trace everything.** Prompts, retrieved context, tool calls, outputs, and the identity behind each one. You can't investigate what you didn't record.
 
 ## The Opportunity for Security Professionals

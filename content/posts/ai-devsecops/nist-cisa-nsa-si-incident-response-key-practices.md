@@ -81,7 +81,7 @@ A lot of the document is standard IR hygiene with "SI agent" swapped in for "wor
 
 ### Treat the agent as an insider with unusual reach
 
-Practice 1 reads like an insider-threat program written for software. Least-privilege access to data, systems, and tools. Single-use infrastructure. Agents allowed to talk to each other only over intended channels, "to prevent unauthorized coordination." Network access through a strict allowlist, routed through a monitored gateway.
+Practice 1 reads like an insider-threat program written for software. Least-privilege access to data, systems, and tools. Single-use infrastructure. Agents allowed to talk to each other only over intended channels, "to prevent unauthorized coordination." Network access through a strict allowlist, routed through a monitored gateway. These are the same controls you want in place before any incident; I cover how to build them in [Building an Enterprise Agentic Security Architecture](/posts/ai-devsecops/enterprise-agentic-security-architecture/).
 
 Then comes the line that shows who this was written for: map and restrict persistence mechanisms, with "particular attention to channels for creating copies of SI model weights or performing unmonitored model inference." An agent that copies its own weights is the SI version of an attacker dropping a backdoor. The guidance also tells you to design controls "with the expectation that SI agents will frequently locate and exploit misconfigurations and vulnerabilities." Assume the agent will find your misconfigurations. It probably will.
 
