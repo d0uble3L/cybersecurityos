@@ -64,7 +64,7 @@ Continuous assessment, monitoring, testing, and response map fairly cleanly onto
 
 Evaluation platforms benchmark models against safety, bias, robustness, and capability criteria — before deployment and on an ongoing basis afterward. This is the closest analog to pre-deployment security testing in traditional software, except the "test suite" has to account for open-ended, adversarial, and subjective inputs rather than deterministic assertions.
 
-The operational value isn't the one-time score. It's re-running the same evaluation suite every time a model, prompt, or fine-tune changes, and treating a regression the same way you'd treat a failed security gate in CI — something that blocks a release until it's understood.
+The operational value isn't the one-time score. It's re-running the same evaluation suite every time a model, prompt, or fine-tune changes, and treating a regression the same way you'd treat a failed security gate in CI — something that blocks a release until it's understood. For where continuous evaluation sits alongside agent identity, tool governance, and autonomy levels, see [Building an Enterprise Agentic Security Architecture](/posts/ai-devsecops/enterprise-agentic-security-architecture/#6-implement-agent-observability-and-continuous-evaluation).
 
 ### Continuous Testing: AI Red Teaming
 
