@@ -1,0 +1,11 @@
+{{/* One toolkit card. Context: a toolkit page. Uses the bundle's square.* image. */}}
+{{ $img := .Resources.GetMatch "square.*" }}
+<a class="tk-card" href="{{ .RelPermalink }}">
+  {{ with $img }}<img class="tk-card-img" src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="{{ $.Title }} cover" loading="lazy">{{ end }}
+  <span class="tk-card-body">
+    <span class="tk-card-audience">{{ .Params.audience }}</span>
+    <span class="tk-card-name">{{ .Title }}</span>
+    <span class="tk-card-tagline">{{ .Params.tagline }}</span>
+    <span class="tk-card-meta"><span class="tk-card-price">From {{ strings.TrimPrefix "From " .Params.priceFrom }}</span><span class="tk-card-cta">View kit →</span></span>
+  </span>
+</a>
