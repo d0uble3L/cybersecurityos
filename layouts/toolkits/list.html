@@ -1,0 +1,27 @@
+{{ define "main" }}
+<div class="tk-page">
+  <section class="tk-section tk-intro">
+    <div class="tk-pillars">
+      <div class="tk-pillar"><span class="tk-pillar-k">01</span><h2>Claude-powered</h2><p>Each kit includes setup instructions and prompts for a Claude Project, so the AI does the heavy lifting.</p></div>
+      <div class="tk-pillar"><span class="tk-pillar-k">02</span><h2>Notion + Google Docs</h2><p>One download, two formats. Import into Notion or open in Google Drive: use whatever your team already uses.</p></div>
+      <div class="tk-pillar"><span class="tk-pillar-k">03</span><h2>Two tiers</h2><p>Start with the core kit, or get the bigger version with rollout, team and family extras.</p></div>
+    </div>
+  </section>
+
+  <section class="tk-section">
+    <div class="tk-grid">
+      {{ range .Pages.ByWeight }}{{ partial "toolkit-card.html" . }}{{ end }}
+    </div>
+  </section>
+
+  <section class="tk-section tk-howto">
+    <p class="tk-eyebrow">// Using a kit</p>
+    <ol class="tk-howto-list">
+      <li>Buy on Gumroad and download the zip.</li>
+      <li>Open the <code>Notion/</code> or <code>Google-Docs/</code> folder.</li>
+      <li>Start with <strong>00 Start Here</strong> and follow its setup steps.</li>
+    </ol>
+    <p class="tk-note">Looking for free, open-source tools? See <a href="/docs/">SPECTRA and CyberSHIELD Labs in the docs</a>.</p>
+  </section>
+</div>
+{{ end }}

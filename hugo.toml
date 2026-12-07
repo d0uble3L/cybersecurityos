@@ -125,6 +125,11 @@ author = "Michael Tayo"
   url = "/docs/"
   weight = 3
 
+[[menu.main]]
+  name = "Toolkits"
+  url = "/toolkits/"
+  weight = 3
+
 
  [[menu.main]]
   name = "Search"
