@@ -29,7 +29,7 @@
   </nav>
 
   {{/* Page-level hero — shown on non-homepage pages that have a title */}}
-  {{ if and .Title (not .IsHome) }}
+  {{ if and .Title (not .IsHome) (not (and (eq .Type "toolkits") .IsPage)) }}
   <div class="os-page-header">
     <div class="os-page-header-content">
       <p style="font-family:var(--os-font-mono);font-size:.68rem;color:var(--os-green);letter-spacing:.16em;text-transform:uppercase;margin:0 0 .5rem;">

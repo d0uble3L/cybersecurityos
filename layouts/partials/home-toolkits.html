@@ -1,0 +1,19 @@
+{{/* Homepage band featuring the Playbooks & Toolkits section (content/toolkits). */}}
+{{ with site.GetPage "/toolkits" }}
+{{ $kits := .Pages.ByWeight }}
+{{ if $kits }}
+<section class="tk-home" aria-labelledby="tk-home-heading">
+  <div class="tk-home-head">
+    <div>
+      <p class="tk-eyebrow">// Playbooks &amp; Toolkits</p>
+      <h2 id="tk-home-heading" class="tk-home-title">Claude-powered security kits</h2>
+      <p class="tk-home-sub">Put AI to work on real security problems. Every kit comes in Notion and Google Docs, in two tiers.</p>
+    </div>
+    <a href="{{ .RelPermalink }}" class="os-btn os-btn-ghost" style="font-size:.72rem;">All toolkits →</a>
+  </div>
+  <div class="tk-grid">
+    {{ range $kits }}{{ partial "toolkit-card.html" . }}{{ end }}
+  </div>
+</section>
+{{ end }}
+{{ end }}
