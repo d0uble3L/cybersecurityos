@@ -1,0 +1,21 @@
+{{/* Shows "Part of the X guide" on any post listed in a guide's front matter. */}}
+{{ $page := . }}
+{{ $hubs := slice }}
+{{ range where site.RegularPages "Section" "guides" }}
+  {{ $guide := . }}
+  {{ range .Params.sections }}
+    {{ range .posts }}
+      {{ with site.GetPage .path }}
+        {{ if eq .Permalink $page.Permalink }}{{ $hubs = $hubs | append $guide }}{{ end }}
+      {{ end }}
+    {{ end }}
+  {{ end }}
+{{ end }}
+{{ with $hubs | uniq }}
+<aside class="os-guide-callout" aria-label="Part of a guide">
+  {{ range . }}
+    <p><span class="os-guide-callout-eyebrow">Part of the guide</span>
+    <a href="{{ .RelPermalink }}">{{ .Title }}</a>: {{ .Params.callout | default .Description }}</p>
+  {{ end }}
+</aside>
+{{ end }}

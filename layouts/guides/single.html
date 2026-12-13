@@ -1,0 +1,49 @@
+{{ define "header" }}
+  {{ partial "site-header.html" . }}
+{{ end }}
+
+{{ define "main" }}
+  <div class="os-article-wrap">
+    <header class="os-article-header">
+      <a href="{{ (site.GetPage "/guides").RelPermalink }}" class="os-article-back">&larr; All guides</a>
+      <p class="os-article-section">Guide</p>
+      <h1 class="os-article-title">{{ .Title }}</h1>
+      <div class="os-article-meta">
+        {{ with .Params.author | default .Site.Params.author }}<span class="os-article-author">by <strong>{{ . }}</strong></span>{{ end }}
+        {{ if not .Lastmod.IsZero }}<span class="os-article-meta-sep">·</span><span>Updated <time datetime="{{ .Lastmod.Format "2006-01-02" }}">{{ .Lastmod | time.Format "Jan 2, 2006" }}</time></span>{{ end }}
+      </div>
+    </header>
+
+    <div class="os-prose" data-pagefind-body>
+      {{ .Content }}
+
+      {{ range .Params.sections }}
+        <h2 id="{{ .heading | anchorize }}">{{ .heading }}</h2>
+        {{ with .intro }}<p>{{ . | markdownify }}</p>{{ end }}
+        <ul class="os-guide-list">
+          {{ range .posts }}
+            {{ $p := site.GetPage .path }}
+            {{ if not $p }}{{ errorf "guides: no page found for %q" .path }}{{ end }}
+            <li>
+              {{ if $p.Draft }}
+                <strong>{{ $p.Title }}</strong> <em>(coming soon)</em>
+              {{ else }}
+                <a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a>
+              {{ end }}
+              {{ with .note }}<span class="os-guide-note">{{ . | markdownify }}</span>{{ end }}
+            </li>
+          {{ end }}
+        </ul>
+      {{ end }}
+
+      {{ with .Params.related_guides }}
+        <h2 id="more-guides">More guides</h2>
+        <ul class="os-guide-list">
+          {{ range . }}{{ with site.GetPage . }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a><span class="os-guide-note">{{ .Description }}</span></li>{{ end }}{{ end }}
+        </ul>
+      {{ end }}
+    </div>
+
+    {{ partial "author-bio.html" . }}
+  </div>
+{{ end }}

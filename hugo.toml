@@ -126,6 +126,11 @@ author = "Michael Tayo"
   weight = 2
 
 [[menu.main]]
+  name = "Guides"
+  url = "/guides/"
+  weight = 2
+
+[[menu.main]]
   name = "Docs"
   url = "/docs/"
   weight = 3
