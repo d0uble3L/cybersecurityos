@@ -284,6 +284,7 @@ Go-live starts the agent's operating life. Anthropic's last two steps are planni
 - **Cap cost.** Set per-case budgets and step limits, and alert on spikes. A looping agent is a cost incident and a security signal.
 - **Keep the procedure and the agent in step.** When the business process changes, the instructions change with it.
 - **Review the agent's access** like any privileged account, and plan its decommissioning.
+- **Add it to your AI inventory.** Once several agents are live, track them, their owners, and their findings in one place. That's the job of [AI Security Posture Management](/posts/ai-devsecops/ai-spm-101-ai-security-posture-management/).
 
 ### Common implementation mistakes
 
