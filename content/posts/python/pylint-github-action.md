@@ -1,12 +1,13 @@
 ---
 date: 2024-09-27T10:58:08-04:00
-description: "Pylint is a powerful tool for analyzing Python code to ensure it follows coding standards and best practices."
+description: "Set up a Pylint GitHub Action that lints your Python code on every push and pull request: the workflow file, committing it, and reading the results."
 images:
   - /posts/python/images/pylint-dalle.webp
 featured_image: "/posts/python/images/pylint-dalle.webp"
 Tags: ["python", "github", "code-quality", "pylint", "automation", "security", "system-design"]
 categories: ["Security Engineering"]
 title: "Pylint Power-Up: Automated Code Quality Checks for GitHub Projects"
+seo_title: "Pylint GitHub Action: Automate Python Code Quality Checks"
 author: "Michael Tayo"
 keywords: "Pylint GitHub Action automation, Python code quality CI/CD, automated Python linting GitHub, pylint.yml workflow setup, Python static analysis pipeline, GitHub Actions code quality gate, Python PEP8 compliance automation, DevSecOps Python quality"
 faq:

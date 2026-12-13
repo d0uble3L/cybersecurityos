@@ -1,5 +1,6 @@
 ---
 title: "The Real Scandal in the Hugging Face Breach Isn't the Hacker — It's Who You Can't Call at 2AM"
+seo_title: "Hugging Face Breach (July 2026): AI Incident Response Lessons"
 date: 2026-07-20
 draft: false
 author: "Michael Tayo"
@@ -15,7 +16,7 @@ tags:
     "LLM Security",
   ]
 categories: ["AI and Security", "Security Engineering"]
-description: "Hugging Face got breached by an autonomous AI agent, then found its frontier AI tools wouldn't help analyze the attack. The team that saved the investigation was Chinese and open-weight. Here's why that's an organizational failure, not an AI story."
+description: "An AI agent breached Hugging Face, then frontier AI tools refused to help analyze the attack. What happened, and why IR plans now need a self-hosted model."
 slug: "hugging-face-breach-ai-incident-response-guardrails"
 show_reading_time: true
 featured_image: /posts/ai-devsecops/images/hf-breach-thumb.svg

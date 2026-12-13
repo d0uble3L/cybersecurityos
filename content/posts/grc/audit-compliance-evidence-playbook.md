@@ -1,8 +1,9 @@
 ---
 title: "Operational Playbook for Preparing for Security Audits and Maintaining Up-to-Date Compliance Evidence with Reporting SLOs"
+seo_title: "Audit Readiness Playbook: Keep Compliance Evidence Current"
 date: 2026-02-11T10:00:00Z
 draft: false
-description: "A comprehensive operational playbook for organizations to prepare for security audits, maintain current compliance evidence, and establish SLOs for reporting."
+description: "Stay audit-ready all year with an evidence repository, an audit calendar, a RACI, and reporting SLOs, so SOC 2 and ISO 27001 evidence is current when asked."
 categories: ["GRC and Compliance", "Security Operations"]
 tags: ["audit-readiness", "compliance", "evidence-management", "slo", "governance", "grc"]
 author: "Cybersecurity OS"

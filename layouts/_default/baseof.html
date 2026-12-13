@@ -3,8 +3,10 @@
   <head>
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
-    {{/* NOTE: the Site's title, and if there is a page title, that is set too */}}
-    <title>{{ block "title" . }}{{ if .IsHome }}{{ site.Params.hometitle | default site.Title }}{{ else }}{{ with .Params.Title }}{{ . }} | {{ end }}{{ .Site.Title }}{{ end }}{{ end }}</title>
+    {{/* NOTE: the Site's title, and if there is a page title, that is set too.
+         Set `seo_title` in front matter to use a shorter, search-focused <title>
+         while the on-page H1 keeps the full `title`. */}}
+    <title>{{ block "title" . }}{{ if .IsHome }}{{ site.Params.hometitle | default site.Title }}{{ else }}{{ with .Params.seo_title | default .Params.Title }}{{ . }} | {{ end }}{{ .Site.Title }}{{ end }}{{ end }}</title>
     <meta name="viewport" content="width=device-width,minimum-scale=1">
     {{/* Security headers GitHub Pages can't send. Only the ones that work as
          <meta> live here; HSTS, X-Frame-Options etc. need a proxy (see

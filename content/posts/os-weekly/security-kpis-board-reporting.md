@@ -1,5 +1,6 @@
 ---
 title: "Security KPIs That Actually Matter: What to Report to the Board"
+seo_title: "Cybersecurity Metrics for the Board: KPIs That Matter"
 date: 2026-06-03
 draft: false
 author: "Michael Tayo"
@@ -18,7 +19,7 @@ tags:
   ]
 categories: ["Leadership", "GRC and Compliance", "Frameworks"]
 slug: "security-kpis-board-reporting"
-description: "Most CISOs report the wrong security metrics to the board. This guide covers the KPIs that actually matter — mapped to business risk, boardroom language, and real-world examples from organizations like Target, MGM, and Equifax."
+description: "Which cybersecurity metrics to report to the board: a four-tier KPI framework tied to business risk, a one-page dashboard, and lessons from MGM and Equifax."
 images:
   - /posts/os-weekly/images/kpi-board-hero.svg
 featured_image: /posts/os-weekly/images/kpi-thumbnail.svg
