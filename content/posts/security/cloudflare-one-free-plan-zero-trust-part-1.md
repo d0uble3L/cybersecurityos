@@ -1,5 +1,6 @@
 ---
 title: "Zero Trust on a $0 Budget, Part 1: Setting Up Cloudflare One's Free Plan"
+seo_title: "Cloudflare Zero Trust Free Plan Setup Guide (Part 1)"
 date: 2026-11-02
 draft: false
 author: "Michael Tayo"
@@ -16,7 +17,7 @@ tags:
     "VPN",
   ]
 categories: ["Security Engineering", "Cloud Security"]
-description: "Part 1 of a hands-on series on Cloudflare One's free Zero Trust plan. I enrolled my Mac, worked through device enrollment rules, device profiles, split tunnel vs. full tunnel, and app policies that require an enrolled device. Here's what each piece does, where I got tripped up, and why it's worth it for a homelab."
+description: "Set up Cloudflare One's free Zero Trust plan: enroll a device, configure device profiles, choose split or full tunnel, and lock apps to enrolled devices."
 slug: "cloudflare-one-free-plan-zero-trust-part-1"
 show_reading_time: true
 featured_image: /posts/security/images/cf-one-free-part-1-social.png

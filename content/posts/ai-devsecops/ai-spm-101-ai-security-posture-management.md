@@ -1,5 +1,6 @@
 ---
 title: "AI-SPM 101: How to Continuously Assess, Monitor, and Secure AI Systems in Production"
+seo_title: "What Is AI-SPM? AI Security Posture Management Explained"
 date: 2026-08-30
 draft: false
 author: "Michael Tayo"
@@ -15,7 +16,7 @@ tags:
     "Continuous Monitoring",
   ]
 categories: ["AI and Security", "Security Engineering"]
-description: "A practical guide to AI Security Posture Management (AI-SPM) — the operational discipline of continuously assessing, monitoring, testing, and responding to risk across production AI systems using red teaming, guardrails, and eval platforms."
+description: "What AI-SPM (AI Security Posture Management) is and how to assess, monitor, red team, and guard production AI systems, with how it differs from SecOps."
 show_reading_time: true
 featured_image: /posts/ai-devsecops/images/ai-spm-thumb.svg
 keywords: "AI security posture management, AI-SPM, AI red teaming, LLM guardrails, model evaluation platforms, continuous AI security monitoring, AI security operations, agentic AI security"
