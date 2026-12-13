@@ -3,6 +3,7 @@ title: "AI-SPM 101: How to Continuously Assess, Monitor, and Secure AI Systems i
 seo_title: "What Is AI-SPM? AI Security Posture Management Explained"
 date: 2026-08-30
 draft: false
+lastmod: 2026-12-13
 author: "Michael Tayo"
 tags:
   [
@@ -19,7 +20,7 @@ categories: ["AI and Security", "Security Engineering"]
 description: "What AI-SPM (AI Security Posture Management) is and how to assess, monitor, red team, and guard production AI systems, with how it differs from SecOps."
 show_reading_time: true
 featured_image: /posts/ai-devsecops/images/ai-spm-thumb.svg
-keywords: "AI security posture management, AI-SPM, AI red teaming, LLM guardrails, model evaluation platforms, continuous AI security monitoring, AI security operations, agentic AI security"
+keywords: "AI security posture management, AI-SPM, what is AI-SPM, AISPM, AI-BOM, AI bill of materials, AI-SPM vs CSPM, AI-SPM vs DSPM, AI-SPM vs ASPM, shadow AI, AI red teaming, LLM guardrails, model evaluation platforms, OWASP Top 10 for LLM Applications, MITRE ATLAS, NIST AI RMF, agentic AI security"
 faq:
   - q: "What is AI Security Posture Management (AI-SPM)?"
     a: "AI-SPM is the practice of continuously discovering, assessing, and monitoring the security posture of an organization's AI systems — models, agents, datasets, pipelines, and the infrastructure connecting them. It functions like Cloud Security Posture Management (CSPM) but for AI: it inventories what AI assets exist, flags misconfigurations and excess permissions, tracks vulnerabilities in models and dependencies, and gives security teams a continuously updated view of AI-specific risk rather than a point-in-time audit."
@@ -29,6 +30,10 @@ faq:
     a: "Yes, in most cases. CSPM tools understand cloud misconfigurations — open buckets, over-permissioned IAM roles — but they don't understand model provenance, prompt injection surface, training data lineage, or the non-deterministic behavior of an LLM-based agent. Traditional AppSec scanners look for known code-level vulnerability classes, not adversarial inputs that manipulate a model's reasoning. AI-SPM fills the gap those tools were never designed to cover, and increasingly integrates with them rather than replacing them."
   - q: "What tool categories make up an AI security operations program?"
     a: "Four categories work together: model evaluation platforms that continuously benchmark models for safety, bias, and capability drift before and after deployment; AI red teaming tools that run automated adversarial testing against models and agents; guardrail frameworks that inspect and filter prompts and outputs at runtime; and AI-SPM platforms that unify inventory, posture scoring, and incident response across all of it. Most mature programs run some combination of all four rather than treating any single category as sufficient on its own."
+  - q: "What is an AI-BOM?"
+    a: "An AI bill of materials (AI-BOM) is an inventory of the components behind an AI system: the models and their versions and sources, datasets, prompts, agents, tools and plugins, frameworks, and the endpoints that expose them. It does for AI what a software bill of materials (SBOM) does for code, and it's the starting point for AI-SPM because you can't assess what you haven't inventoried."
+  - q: "What's the difference between AI-SPM, CSPM, DSPM, and ASPM?"
+    a: "CSPM checks cloud infrastructure configuration, DSPM finds and protects sensitive data, and ASPM pulls together application security findings from code, dependencies, and runtime. AI-SPM covers the AI layer: models, agents, training and retrieval data, prompts, and tool access. They overlap at shared points like training data stores and model endpoint permissions, so most teams run them together rather than picking one."
   - q: "How often should AI systems be red-teamed once they're in production?"
     a: "Continuously, not on a fixed calendar. Unlike traditional software, AI systems change behavior when the model is updated, when the system prompt changes, when a new tool or data source is connected, or when the underlying foundation model provider ships a new version — none of which necessarily go through a change-review process. A quarterly red-team schedule can miss months of drift. Automated, continuous adversarial testing scoped to your specific model, prompts, and integrations is what most AI-SPM and red-teaming platforms are built to support."
 ---
@@ -37,13 +42,44 @@ Most organizations can tell you, within a reasonable margin, how many servers th
 
 That gap is the reason AI Security Posture Management exists as its own category now, and why "we ran a red-team exercise before launch" is no longer a defensible security posture for anything that touches production data or takes autonomous action. AI systems don't hold still. A model gets updated upstream, a new tool gets wired into an agent, a system prompt gets tweaked to fix a support ticket — and the security review from three months ago no longer describes what's actually running. Securing AI has to be operational, not episodic.
 
-## What AI-SPM Actually Means
+## What Is AI-SPM?
 
-AI Security Posture Management is the continuous discipline of discovering, assessing, and monitoring the security posture of every AI system an organization runs — models, agents, the data they're trained on or retrieve from, and the infrastructure wiring it all together.
+**AI Security Posture Management (AI-SPM, also written AISPM) is the continuous practice of discovering every AI system an organization runs, assessing each one for misconfigurations, excessive access, data exposure, and AI-specific attacks like prompt injection, and fixing what it finds.** It does for models and agents what CSPM does for cloud infrastructure.
+
+That covers every AI system in the organization: models, agents, the data they’re trained on or retrieve from, and the infrastructure wiring it all together.
 
 The name is a deliberate echo of Cloud Security Posture Management. CSPM tools solved a specific problem: cloud environments changed too fast and had too many moving parts for point-in-time audits to keep up, so security teams needed continuous, automated visibility into misconfigurations and drift. AI systems have the same problem, several times over — the assets are less visible, the failure modes are less familiar, and the rate of change is often faster.
 
 Where CSPM asks "is this S3 bucket public, and should it be?", AI-SPM asks a broader set of questions: What models and agents exist across the organization, including the ones a team spun up without going through procurement? What data can each one access, and is that access scoped to what the task actually requires? Has a model's behavior drifted since it was last evaluated? Is a guardrail actually catching the attacks it's supposed to catch, or has it silently regressed? Which of these systems have never been red-teamed at all?
+
+## What an AI-SPM Tool Does
+
+Vendors draw the category boundaries differently, but most AI-SPM tools cover the same core jobs:
+
+- **Discovery and AI-BOM.** Find every model, agent, dataset, prompt, and endpoint, including shadow AI that teams set up outside procurement, and record it in an AI bill of materials (AI-BOM). This is the foundation: you can't assess what you haven't inventoried.
+- **Configuration and access.** Flag publicly exposed model endpoints, missing authentication, and agents or service accounts with more permissions than their task needs.
+- **Data exposure.** Find sensitive data in training sets, fine-tuning data, and retrieval sources, and track which models and agents can reach it.
+- **Model supply chain.** Track where third-party and open-weight models came from, which versions are deployed, and known issues in the frameworks and dependencies around them.
+- **Attack path analysis.** Connect AI findings to cloud and identity findings, for example a public endpoint, in front of an over-permissioned agent, that can read a sensitive data store.
+- **Drift and posture over time.** Notice when a model, system prompt, or tool connection changes, and re-check posture when it does.
+- **Framework mapping and evidence.** Map findings to frameworks like the OWASP Top 10 for LLM Applications and the NIST AI RMF so governance and audit teams can see AI risk the same way they see everything else.
+
+Some platforms also run red-teaming or runtime guardrails themselves. Others pull in findings from separate tools. Either way, the posture layer is where it all comes together.
+
+## AI-SPM vs. CSPM vs. DSPM vs. ASPM
+
+The posture-management categories sound interchangeable, but each watches a different layer:
+
+|            | What it secures                                                  | Example finding                                                                |
+| ---------- | ---------------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| **CSPM**   | Cloud infrastructure configuration                               | A storage bucket is publicly readable                                          |
+| **DSPM**   | Sensitive data: where it is, who can access it                   | Customer PII sits in an unencrypted data store                                 |
+| **ASPM**   | Application security findings across code, dependencies, runtime | A vulnerable library is deployed in a production service                       |
+| **AI-SPM** | Models, agents, AI data flows, prompts, and tool access          | An internet-facing agent can read that PII store and has no injection controls |
+
+They overlap on purpose. Training and retrieval data is both a DSPM and an AI-SPM concern. Permissions on a model endpoint are both a CSPM and an AI-SPM concern. The real value is in combining them: CSPM sees an exposed endpoint, DSPM sees sensitive data, and AI-SPM sees that the agent behind the endpoint can read the data. Only together do they show the actual attack path.
+
+If you already run CSPM or DSPM, AI-SPM is an extension of that program, not a replacement for it.
 
 ## Why This Doesn't Fit Inside Existing Security Programs
 
@@ -110,6 +146,16 @@ Getting from "we have some AI security tools" to "we have an AI security operati
 
 **Give the whole thing an owner.** AI-SPM tooling only produces value if someone is accountable for acting on what it finds. A posture dashboard nobody is assigned to triage is a compliance artifact, not a security control.
 
+## Frameworks to Map AI-SPM Findings To
+
+Posture findings are more useful when they line up with frameworks your governance, risk, and audit teams already use:
+
+- **[OWASP Top 10 for LLM Applications](https://genai.owasp.org/llm-top-10/)** ranks the most critical risks in LLM-powered applications, such as prompt injection and sensitive information disclosure. The current edition is 2026. For agents with tools, memory, and execution rights, pair it with OWASP's Top 10 for Agentic Applications.
+- **[MITRE ATLAS](https://atlas.mitre.org/)** catalogs how adversaries attack AI systems, modeled on MITRE ATT&CK. Use it to describe attacker techniques in red-team findings and detections.
+- **[NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework)** (AI RMF) and its Generative AI Profile (NIST AI 600-1) give the governance structure for AI risk. They're the most common reference when leadership or auditors ask how AI risk is managed.
+
+The OWASP list tells developers what to fix first, ATLAS tells defenders how attacks work, and the NIST AI RMF tells leadership how the program is governed. An AI-SPM program that maps to all three can answer questions from all three audiences.
+
 ## Where This Is Headed
 
 The pattern here isn't new — it's the same maturity curve cloud security went through a decade ago, compressed into a much shorter timeline because AI adoption is happening faster than cloud adoption ever did. First came ad hoc usage, then point security tools for the most obvious risks, then a recognition that the point tools needed to be unified into a continuous operating program with clear ownership.
@@ -135,6 +181,14 @@ Yes, in most cases. CSPM understands cloud misconfigurations, not model provenan
 ### What tool categories make up an AI security operations program?
 
 Four categories work together: model evaluation platforms for continuous assessment, AI red-teaming tools for continuous testing, guardrail frameworks for continuous monitoring at runtime, and AI-SPM platforms that unify inventory, posture scoring, and response across all of it.
+
+### What is an AI-BOM?
+
+An AI bill of materials (AI-BOM) is an inventory of the components behind an AI system: models and their versions and sources, datasets, prompts, agents, tools and plugins, frameworks, and endpoints. It does for AI what an SBOM does for code, and it's where AI-SPM starts.
+
+### What's the difference between AI-SPM, CSPM, DSPM, and ASPM?
+
+CSPM checks cloud configuration, DSPM protects sensitive data, and ASPM pulls together application security findings. AI-SPM covers the AI layer: models, agents, training and retrieval data, prompts, and tool access. They overlap at points like training data and model endpoint permissions, so they work best together.
 
 ### How often should AI systems be red-teamed once they're in production?
 
