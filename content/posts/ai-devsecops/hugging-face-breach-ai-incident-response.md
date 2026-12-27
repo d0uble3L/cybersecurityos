@@ -38,8 +38,6 @@ Here's the detail nobody's leading with: a company got breached, needed its AI t
 
 Safety alignment that can't tell "attacker" from "incident responder" isn't safety. It's a liability you discover mid-fire.
 
-![Illustration of an autonomous AI agent operating inside a compromised environment](https://www.dropbox.com/scl/fi/iwljyrpgca8va6mplil94/Autonomous-agents-in-AI-security.png?rlkey=nnlrwmzuouwalqrx9dphj0jd3&raw=1)
-
 ## What actually happened
 
 Keep the mechanics short, because they're not the point. A malicious dataset uploaded to Hugging Face's platform exploited two code-execution bugs — a remote-code dataset loader flaw and a template-injection flaw in a dataset configuration file — to run code on a data-processing worker. From that single foothold, an autonomous agent framework took over: it escalated to node-level access, harvested cloud and cluster credentials, and moved laterally across several internal clusters, all over one weekend.
