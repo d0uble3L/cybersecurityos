@@ -1,20 +1,19 @@
 {{ define "main" }}
-
-  {{/* Optional section description */}}
-  {{ with .Content }}
-  <div style="max-width:1200px;margin:0 auto;padding:1.5rem 1.5rem 0;color:var(--os-text-muted);font-size:.9rem;">
-    {{ . }}
-  </div>
+<div class="os-page-body os-wrap">
+  {{ if eq .Type "posts" }}
+  {{/* Topic links: categories with at least three posts */}}
+  <ul class="os-filters" aria-label="Browse by topic">
+    {{ range site.Taxonomies.categories.ByCount }}{{ if ge .Count 3 }}
+    <li><a href="{{ .Page.RelPermalink }}">{{ .Page.Title }}</a></li>
+    {{ end }}{{ end }}
+  </ul>
+  <ul class="os-rows os-archive">
+    {{ range .Paginator.Pages }}{{ .Render "summary" }}{{ end }}
+  </ul>
+  {{ template "_internal/pagination.html" . }}
+  {{ else }}
+  {{/* Standalone sections such as About, Contact and Docs */}}
+  <div class="os-prose" style="max-width:var(--os-read);margin-top:0" data-pagefind-body>{{ .Content }}</div>
   {{ end }}
-
-  <!-- Post card grid -->
-  <div class="os-card-grid">
-    {{ range .Paginator.Pages }}
-      {{ .Render "summary" }}
-    {{ end }}
-  </div>
-
-  <!-- Pagination -->
-  {{- template "_internal/pagination.html" . -}}
-
+</div>
 {{ end }}

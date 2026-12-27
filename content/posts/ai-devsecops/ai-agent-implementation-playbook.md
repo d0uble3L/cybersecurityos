@@ -330,6 +330,6 @@ Running the agent on live cases without acting on its outputs, while SMEs grade 
 CyberSHIELD vCISO gives startups and SMBs security leadership without a full-time hire: a risk assessment, a 90-day roadmap, and ongoing guidance as you put agents into production.
 {{< /cta >}}
 
-{{< cta eyebrow="If you're building your career" title="Practice the controls in this post, free" button="Start Lab 1 free →" url="/docs/cybershield-labs/ai-application-safety/" secondary="Lock in $10/mo membership" secondaryURL="/membership/" >}}
-Lab 1 of CyberSHIELD Labs has you flag injected instructions in untrusted content and enforce a tool allowlist outside the model, two controls this playbook depends on. OS Membership is $10 a month at the founding price, locked for life. The founding price ends at midnight on Dec 25 (CT); new members pay $15 a month after that.
+{{< cta eyebrow="If you're building your career" title="Practice the controls in this post, free" button="Start Lab 1 free →" url="/docs/cybershield-labs/ai-application-safety/" secondary="See membership" secondaryURL="/membership/" >}}
+Lab 1 of CyberSHIELD Labs has you flag injected instructions in untrusted content and enforce a tool allowlist outside the model, two controls this playbook depends on. OS Membership adds a monthly deep-dive, templates and written Q&A for $15 a month.
 {{< /cta >}}

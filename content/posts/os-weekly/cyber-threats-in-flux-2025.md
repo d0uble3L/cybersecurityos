@@ -1,11 +1,11 @@
 ---
-title: "Cyber Threats in Flux: Agility, Accountability, and the New Cybersecurity Playbook"
+title: "Stark Industries, Salesforce Data Theft and Proton Mail: Who Are You Trusting?"
 slug: "cyber-threats-in-flux-2025"
 date: 2025-09-14
 images:
   - /posts/os-weekly/images/cyber-summer-2025.png
 featured_image: /posts/os-weekly/images/cyber-summer-2025.png
-description: "From sanctions evasion to privacy under pressure, discover a 3-step adaptive cybersecurity framework that leaders and professionals can use to stay ahead of evolving threats."
+description: "A sanctioned hosting company changed its name and kept running, the FBI warned about Salesforce data theft, and Proton Mail suspended two journalists. What each says about third-party trust."
 tags:
   [
     "CybersecurityOS",
@@ -21,106 +21,59 @@ author: "Michael Tayo"
 keywords: "adaptive cybersecurity framework, bulletproof hosting sanctions evasion, supply chain identity attacks 2025, Proton Mail privacy compliance, threat intelligence sharing, strategic risk alignment, cyber agility, FBI Salesforce data theft warning"
 faq:
   - q: "How did Stark Industries evade EU sanctions?"
-    a: "Stark Industries, a bulletproof hosting firm, evaded EU sanctions through rebranding and asset transfers that effectively sidestepped punitive measures before regulators could track the ownership changes. The case illustrates why tightened legal frameworks capable of tracking entity rebranding in real time are essential for sanctions regimes to remain effective against agile threat actors."
+    a: "The EU sanctioned the bulletproof host and its owners in May 2025. News of the sanctions leaked about 12 days early, and the company moved its network to a new brand, the.hosting, under a Dutch company called WorkTitans BV. Service continued with little disruption."
   - q: "What is a 3-step adaptive cybersecurity framework?"
-    a: "The framework has three pillars: Continuous Monitoring and Intelligence Sharing — deploying real-time threat tools and collaborating with peers; Strategic Risk Alignment — connecting cybersecurity investments to business goals; and Empowerment Through Transparent Communication — developing policies that balance legal compliance, privacy, and ethical guidelines, then communicating them organization-wide."
-  - q: "Why did the FBI warn about anomalies in Salesforce environments?"
-    a: "The FBI flagged unusual activity inside Salesforce environments, attributing it to threat actors tracked as UNC6040 and UNC6395. The warning highlights that attackers are increasingly targeting trusted SaaS platforms rather than traditional perimeter systems, requiring organizations to monitor insider and third-party access as closely as external threats."
+    a: "Monitor continuously and share what you learn with peers. Tie security spending to the business decisions that create the risk. Write clear policies on privacy and legal requests, and tell people about them before an incident."
+  - q: "Why did the FBI warn about Salesforce environments?"
+    a: "Two groups were stealing Salesforce data for extortion. UNC6040 phoned employees and talked them into approving a malicious connected app. UNC6395 used OAuth tokens stolen from the Salesloft Drift integration. Neither needed a flaw in Salesforce itself."
   - q: "What cybersecurity threats defined summer 2025?"
-    a: "Cisco Talos found the period characterized by a shift toward supply chain and identity attacks rather than ransomware or AI-driven threats. Bulletproof host sanctions evasion, FBI alerts on SaaS platform abuse, and the Proton Mail privacy controversy were the defining incidents, reshaping risk calculations for organizations across sectors."
+    a: "Cisco Talos pointed to supply chain and identity attacks more than ransomware or AI. The Salesforce thefts fit that pattern, since both came through trusted access."
   - q: "How does the Proton Mail incident relate to cybersecurity governance?"
-    a: "Proton Mail suspended journalist accounts to comply with regulatory demands, exposing the tension between user privacy and legal compliance. For security leaders, the case establishes that transparency and clear communication are non-negotiable when user data and press freedom are at stake, and that privacy policies must be documented and defensible before a crisis occurs."
+    a: "Proton suspended two accounts used by journalists after a CERT reported misuse, then restored them after a public outcry. Any provider that acts on outside reports needs a clear review and appeal process, and its customers need a backup way to communicate."
 ---
 
-Cybersecurity has never been more high-stakes — or more unpredictable. The playbook that kept organizations safe five years ago is crumbling in the face of today’s agile, relentless threat actors.
+This week's three stories are about trust in somebody else's platform: a hosting company under sanctions, a CRM and an email provider.
 
-We’re seeing **bulletproof hosting firms rebrand overnight to dodge EU sanctions**, while the **FBI is flagging anomalies inside trusted platforms like Salesforce.** Threats aren’t just evolving; they’re **outmaneuvering outdated defenses in real time**.
-
-For security leaders and ambitious professionals, the message is clear: survival depends on **new frameworks, sharper thinking, and the agility to adapt before attackers strike.**
-
----
-
-### Sponsored By
-
-💡 Power your growth with the tools I personally use:
-
-- 🚀 [Hypefury](https://hypefury.com/?via=trilltayo) — The ultimate tool for growing your audience and automating Twitter threads that actually go viral.
-- 🎨 [Carrd](https://try.carrd.co/trilltayo) — Build beautiful, responsive landing pages in minutes. Perfect for portfolios, waitlists, and personal branding.
-
----
-
-## Rethinking Risk and Agility
-
-Recent events illustrate the challenges in countering modern cyber threats:
+## A sanctioned host changed its name and kept going
 
 ![Evasion of EU sanctions by Bulletproof Host Stark Industries](/posts/os-weekly/images/eu-sactions-2025.png)
 
-- **Sanctions Circumvention:** Bulletproof hosting firms like Stark Industries [¹](https://krebsonsecurity.com/2025/09/bulletproof-host-stark-industries-evades-eu-sanctions/) have shown that rebranding and asset transfers can effectively sidestep punitive measures. This agility signals that regulatory bodies need tightened legal frameworks that track ownership changes in real time.
+The EU sanctioned Stark Industries Solutions and its owners in May 2025 for supporting Russian cyber operations. The news leaked about 12 days early, and the company used the time. Its network moved to a new brand, the.hosting, under a Dutch company called WorkTitans BV. [Krebs on Security](https://krebsonsecurity.com/2025/09/bulletproof-host-stark-industries-evades-eu-sanctions/) has the full trail.
 
----
+**What to do:** A block list built on company names goes stale the day a company rebrands. Track network ranges and AS numbers as well, and check them again after a sanctions announcement.
 
-> 💡 **Want to go deeper?** > ![Cybersecurity Leadership OS: Battle-Tested Mental Models for Clarity, Speed & Command](/posts/os-weekly/images/leadershipos.png)
-> If you’re aiming to lead a security team, break into cybersecurity, or operate with greater speed and confidence — this is the toolkit you’ve been missing:  
-> 🔗 [Cybersecurity Leadership OS: Battle-Tested Mental Models for Clarity, Speed & Command](https://store.cybersecurityos.net/l/cybersecurity-leadership-os)
+## The FBI warned about Salesforce data theft
 
----
+The FBI published indicators for two groups stealing data from Salesforce customers ([The Hacker News](https://thehackernews.com/2025/09/fbi-warns-of-unc6040-and-unc6395.html)). UNC6040 phones employees, poses as IT support, and talks them into approving a malicious connected app. UNC6395 used OAuth tokens stolen from the Salesloft Drift integration.
 
 ![Cybersecurity challenges during summer vacation season](/posts/os-weekly/images/cyber-summer-2025.png)
 
-- **Evolving Attack Vectors:** As summer unfolds, we see an increased focus on **supply chain and identity attacks** rather than traditional ransomware or AI threats. This shift, discussed in [Talos Intelligence’s analysis](https://blog.talosintelligence.com/beaches-and-breaches/), is reshaping the risk landscape. Every organization must ask, _“Are our supply chain touchpoints secure enough to prevent cascading breaches?”_
+Both used access that Salesforce had been told to trust. That matches [Talos's summary of the summer](https://blog.talosintelligence.com/beaches-and-breaches/), which put supply chain and identity attacks ahead of ransomware and AI.
 
-- **Privacy Under Pressure:** The Proton Mail incident [²](https://theintercept.com/2025/09/12/proton-mail-journalist-accounts-suspended/) serves as a case study for the balance between privacy and regulatory compliance. When user data and press freedom are at stake, **transparency and clear communication** become non-negotiable pillars of trust.
+**What to do:** List every app connected to your Salesforce and remove the ones nobody can explain. Limit who can approve new ones. Teach your help desk that IT will never ask anyone to approve an app over the phone.
 
----
+<!-- markdownlint-disable MD034 -->
 
-> 💡 **If you’re serious about breaking into cybersecurity, stop guessing and start launching.**  
-> ![Cyber Launchpad OS: Career Toolkit for Breaking into Cybersecurity](/posts/os-weekly/images/launch-os.png)  
-> 🛡️ **Cyber Launchpad OS** is your all-in-one career toolkit for going from _“Where do I start?”_ to _“I just got hired.”_  
-> 🚀 Break into cybersecurity with clarity, job-ready projects, and guided roadmaps tailored to your background.  
-> 🔗 [Get Cyber Launchpad OS](https://cybersecurityos.gumroad.com/l/cyber-launchpad-os) – Includes labs, templates, role roadmaps, and more.
+{{< cta eyebrow="From the store" title="Leadership OS" button="See Leadership OS" url="https://store.cybersecurityos.net/l/cybersecurity-leadership-os" secondary="About membership" secondaryURL="/membership/" >}}
+The mental models I use for running a security team, setting priorities and explaining risk.
+{{< /cta >}}
 
----
+## Proton Mail suspended two journalists
 
-## A 3-Step Framework for Adaptive Cybersecurity
+Proton suspended two accounts used by journalists who were reporting on suspected North Korean hackers, after a CERT told it the accounts were being misused. It restored them after a public outcry ([The Intercept](https://theintercept.com/2025/09/12/proton-mail-journalist-accounts-suspended/)).
 
-To thrive amid these challenges, consider a results-driven approach built on three key pillars:
+**What to do:** If your company acts on abuse reports, decide who reviews them, how fast, and how someone appeals. If you depend on one provider for sensitive contact, set up a second channel now.
 
-1. **Continuous Monitoring and Intelligence Sharing**
+## A three-step way to use this
 
-   - Deploy real-time threat intelligence tools.
-   - Collaborate with peers and international agencies to track evolving tactics – like the Salesforce data theft alert from [The Hacker News](https://thehackernews.com/2025/09/fbi-warns-of-unc6040-and-unc6395.html).
+1. **Monitor and share.** Watch third-party access the way you watch user accounts. When you see something new, tell your peers and your ISAC.
+2. **Tie security to business decisions.** A new integration, a new supplier or a new market changes your exposure. Ask to be in the room when those are decided.
+3. **Say what you'll do in advance.** Write down how you handle legal requests, abuse reports and customer data. Tell staff and customers before they need to ask.
 
-2. **Strategic Risk Alignment**
+## Also worth reading
 
-   - Understand that every corporate decision – from **executive pay packages** highlighted in the Tesla debate [³](https://techcrunch.com/2025/09/13/tesla-board-chair-calls-debate-over-elon-musks-1t-pay-package-a-little-bit-weird/) to **rebranding by nefarious entities** – has direct cyber implications.
-   - Align cybersecurity investments with overall business goals to ensure that defense strategies support long-term value creation.
+- Tesla's board chair called the debate over Elon Musk's $1 trillion pay package "a little bit weird" ([TechCrunch](https://techcrunch.com/2025/09/13/tesla-board-chair-calls-debate-over-elon-musks-1t-pay-package-a-little-bit-weird/)).
 
-3. **Empowerment Through Transparent Communication**
-   - Develop robust policies that balance legal compliance, ethical guidelines, and privacy rights.
-   - Regularly communicate a company-wide strategy that empowers both leadership and entry-level talent to report, learn, and adapt rapidly.
+If you're trying to get into the field, [Cyber Launchpad OS](https://cybersecurityos.gumroad.com/l/cyber-launchpad-os) is the plan I put together for that.
 
-👉 If you found this helpful, learn the thinking that separates leaders from followers. 🚀 🚀 Supercharge Your Cybersecurity Career with [**CybersecurityOS PRO Membership**](https://cybersecurityos.gumroad.com/l/cybershield-membership) – Unlock Exclusive Benefits Today!
-
----
-
-## Closing Thoughts
-
-For **cybersecurity leaders**, agile frameworks and strategic risk alignment provide the tools necessary to transform evolving threats into competitive advantages.
-
-For **aspiring professionals**, internalize this 3-step mental model to accelerate your path from junior analyst to trusted expert.
-
-For **startups and SMBs**, integrate these insights into agile risk management systems to protect critical infrastructure and drive sustainable growth.
-
-Embrace this playbook as your foundation for navigating the unpredictable cyber landscape. Whether you’re steering the ship as a CISO or embarking on your cybersecurity career journey, **clarity and adaptability are your greatest assets.**
-
-⚡ Remember: threat actors aren’t waiting — are you ready?
-
----
-
-> 💡 **If you found this helpful, learn the thinking that separates leaders from followers** > ![Cybersecurity Leadership OS: Battle-Tested Mental Models for Clarity, Speed & Command](/posts/os-weekly/images/pro-os.png)
-> 🚀 Supercharge Your Cybersecurity Career with 🔗 [CybersecurityOS PRO Membership](https://cybersecurityos.gumroad.com/l/cybershield-membership) – Unlock Exclusive Benefits Today!
-
----
-
-Stay informed, stay empowered,  
-**CybersecurityOS**
+**Tools I use:** [Hypefury](https://hypefury.com/?via=trilltayo) for scheduling posts and [Carrd](https://try.carrd.co/trilltayo) for landing pages. These are affiliate links, so I may earn a commission if you sign up.

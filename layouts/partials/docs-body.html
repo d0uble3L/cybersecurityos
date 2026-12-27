@@ -1,0 +1,20 @@
+{{/* Docs article plus previous/next links. Context: dict "page" . "pages" ordered pages.
+     Each doc opens with an H2 that repeats its title, so that heading becomes the H1. */}}
+{{ $page := .page }}
+{{ $pages := .pages }}
+{{ $content := $page.Content }}
+{{ $lead := `^\s*<h2([^>]*)>([\s\S]*?)</h2>` }}
+<article class="os-prose" data-pagefind-body>
+  {{ if findRE $lead $content 1 }}
+  {{ replaceRE $lead `<h1$1>$2</h1>` $content 1 | safeHTML }}
+  {{ else }}
+  <h1>{{ $page.Title }}</h1>
+  {{ $content }}
+  {{ end }}
+</article>
+{{ $index := -1 }}
+{{ range $i, $p := $pages }}{{ if eq $p.RelPermalink $page.RelPermalink }}{{ $index = $i }}{{ end }}{{ end }}
+<nav class="os-prevnext" aria-label="Previous and next page">
+  {{ if gt $index 0 }}{{ with index $pages (sub $index 1) }}<a href="{{ .RelPermalink }}" rel="prev">Previous: {{ .Title }}</a>{{ end }}{{ end }}
+  {{ if and (ge $index 0) (lt (add $index 1) (len $pages)) }}{{ with index $pages (add $index 1) }}<a href="{{ .RelPermalink }}" rel="next">Next: {{ .Title }}</a>{{ end }}{{ end }}
+</nav>

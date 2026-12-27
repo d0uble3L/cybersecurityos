@@ -4,21 +4,22 @@ featured_image: ""
 omit_header_text: true
 description: "Contact Michael Tayo of CybersecurityOS for speaking, podcasts, workshops, vCISO advisory, partnerships, or feedback on the OS Weekly newsletter."
 type: page
+intro: "For speaking, vCISO work, partnerships, or a note about something I wrote."
 ---
 
-## Speaking and Advisory
+## Speaking and vCISO work
 
-I speak on security engineering, vulnerability management, AI security, and security leadership, and I'm open to keynotes, panels, podcasts, workshops, and conferences.
+I speak on security engineering, vulnerability management, AI security and security leadership, at conferences, on panels and on podcasts, and I run workshops.
 
-As a part-time vCISO, I also help startups and SMBs build security programs: security strategy, audit readiness, vulnerability management, and board-level reporting.
+As a part-time vCISO I help startups and small businesses with security strategy, audit readiness, vulnerability management and board reporting.
 
-- **Book a call:** [calendly.com/cybersecurityos](https://calendly.com/cybersecurityos)
-- **vCISO services:** [CyberSHIELD vCISO plans](https://cybersecurityos.gumroad.com/l/cybershield-vciso)
-- **One-off advisory session:** [Cybersecurity Advisor Consultation](https://cybersecurityos.gumroad.com/l/cybersecurity-advisor)
+- **Talk it through first:** [book a call](https://calendly.com/cybersecurityos)
+- **Ongoing help:** [vCISO plans](https://cybersecurityos.gumroad.com/l/cybershield-vciso)
+- **One session:** [advisor consultation](https://cybersecurityos.gumroad.com/l/cybersecurity-advisor)
 
-## Send a Message
+## Send a message
 
-Questions, feedback on a post, partnership inquiries, or a security issue with this site: use the form below and I'll get back to you.
+This form comes straight to me. Please use it to report a security issue with this site, too.
 
 <!-- markdownlint-disable MD034 -->
 

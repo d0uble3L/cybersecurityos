@@ -1,51 +1,33 @@
-{{/* Status-bar footer — overrides themes/ananke/layouts/partials/site-footer.html */}}
-<footer class="os-footer" role="contentinfo">
-  <div class="os-footer-inner">
-
-    <!-- Newsletter -->
-    {{ $nl := site.Params.newsletter | default dict }}
-    <div class="os-footer-signup">
-      <p class="os-footer-signup-eyebrow">// Subscribe to the OS</p>
+{{/* Site footer — overrides themes/ananke/layouts/partials/site-footer.html */}}
+{{ $nl := site.Params.newsletter | default dict }}
+<footer class="os-footer">
+  <div class="os-wrap">
+    <div class="os-footer-top">
       {{ partial "signup-form.html" (dict
         "formID" $nl.footerformid
         "placement" "footer"
         "confirm" $nl.footerconfirmemail
-        "title" (printf "Get %s in your inbox" ($nl.name | default "OS Weekly"))
-        "pitch" "One email a week: the vulnerabilities that matter, what attackers are doing, and the frameworks to act on it. Written by a Security Engineering Manager and vCISO."
+        "title" (printf "Get %s by email" ($nl.name | default "OS Weekly"))
+        "pitch" "One email every Sunday: what's being exploited, how it worked, and what to check."
       ) }}
-    </div>
-
-    <!-- Footer grid -->
-    <div class="os-footer-grid">
-      <div>
-        <a href="{{ .Site.Home.Permalink }}" class="os-footer-brand">{{ .Site.Title | upper }}</a>
-        <p class="os-footer-desc">
-          Weekly security intelligence, leadership frameworks, and systems thinking
-          for the next generation of security engineers and CISOs.
-        </p>
-      </div>
-      <ul class="os-footer-links">
-        {{ range .Site.Menus.main }}
-        <li><a href="{{ .URL }}">{{ .Name }}</a></li>
+      <div class="os-footer-links">
+        {{ range slice (dict "name" "Read" "menu" "read") (dict "name" "More" "menu" "more") }}
+        <div>
+          <h2>{{ .name }}</h2>
+          <ul>
+            {{ range index site.Menus .menu }}<li><a href="{{ .URL }}">{{ .Name }}</a></li>{{ end }}
+          </ul>
+        </div>
         {{ end }}
-        {{ partial "social-follow.html" . }}
-      </ul>
-    </div>
-
-    <!-- Status bar -->
-    <div class="os-status-bar">
-      <div class="os-status-left">
-        <span class="os-live-badge">
-          <span class="os-live-dot"></span>
-          LIVE
-        </span>
-        <span>{{ .Site.Title }} © {{ now.Format "2006" }}</span>
-        <span>Built with Hugo · Hosted on GitHub Pages</span>
-      </div>
-      <div class="os-status-right">
-        <span>[CybersecurityOS] v2.0 · written by a practitioner</span>
+        <div>
+          <h2>Follow</h2>
+          <ul>
+            {{ range site.Params.ananke_socials }}<li><a href="{{ .url }}" rel="noopener">{{ .label | default (title .name) }}</a></li>{{ end }}
+            <li><a href="{{ "index.xml" | relURL }}">RSS</a></li>
+          </ul>
+        </div>
       </div>
     </div>
-
+    <p class="os-footer-legal">© {{ now.Format "2006" }} {{ site.Title }}. Written by Michael Tayo in Chicago.</p>
   </div>
 </footer>

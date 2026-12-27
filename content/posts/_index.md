@@ -2,7 +2,5 @@
 title = 'Posts'
 draft = false
 featured_image = '/images/c-os.svg'
-description = "Explore my latest blog posts."
+description = "Weekly security news with what to do about it, plus longer articles on AI security, cloud, detection, GRC and careers."
 +++
-
-If you enjoy the content, then consider [buying me a coffee.](https://store.cybersecurityos.net/coffee)

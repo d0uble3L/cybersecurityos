@@ -1,19 +1,9 @@
 {{ define "main" }}
-
-  {{/* Optional taxonomy description */}}
-  {{ with .Content }}
-  <div style="max-width:1200px;margin:0 auto;padding:1.5rem 1.5rem 0;color:var(--os-text-muted);font-size:.9rem;">
-    {{ . }}
-  </div>
-  {{ end }}
-
-  <!-- Post card grid for this tag/category -->
-  <div class="os-card-grid">
-    {{ range .Paginator.Pages }}
-      {{ .Render "summary" }}
-    {{ end }}
-  </div>
-
-  {{- template "_internal/pagination.html" . -}}
-
+<div class="os-page-body os-wrap">
+  {{ with .Content }}<div class="os-section-intro">{{ . }}</div>{{ end }}
+  <ul class="os-rows os-archive">
+    {{ range .Paginator.Pages }}{{ .Render "summary" }}{{ end }}
+  </ul>
+  {{ template "_internal/pagination.html" . }}
+</div>
 {{ end }}

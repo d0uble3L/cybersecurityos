@@ -1,93 +1,66 @@
 {{ define "main" }}
-{{ $cover := .Resources.GetMatch "cover.*" }}
 {{ $buy := .Params.gumroad }}
-<article class="tk-page">
-  <section class="tk-hero">
-    <div class="tk-hero-grid" aria-hidden="true"></div>
-    <div class="tk-hero-inner">
-      <div class="tk-hero-text">
-        <a class="tk-back" href="{{ with .Parent }}{{ .RelPermalink }}{{ end }}">← Playbooks &amp; Toolkits</a>
-        <p class="tk-eyebrow">// {{ .Params.audience }}</p>
-        <h1 class="tk-title">{{ .Title }}</h1>
-        <p class="tk-tagline">{{ .Params.tagline }}</p>
-        <ul class="tk-chips" aria-label="Kit details">
-          <li>Claude-powered</li><li>Notion + Google Docs</li><li>{{ len .Params.tiers }} tiers</li>
-        </ul>
-        <div class="tk-hero-actions">
-          <a class="os-btn os-btn-primary" href="{{ $buy }}" target="_blank" rel="noopener">Get it from {{ strings.TrimPrefix "From " .Params.priceFrom }} ↗</a>
-          <a class="os-btn os-btn-ghost" href="#tiers">Compare tiers</a>
-        </div>
+<article class="os-wrap">
+  <header class="tk-hero">
+    <div>
+      {{ with .Parent }}<a href="{{ .RelPermalink }}">All toolkits</a>{{ end }}
+      <h1>{{ .Title }}</h1>
+      <p>{{ .Params.tagline }}</p>
+      <p class="os-row-meta">Made for {{ .Params.audience }}</p>
+      <div class="os-actions">
+        <a class="os-btn os-btn-primary" href="{{ $buy }}">Buy from {{ strings.TrimPrefix "From " .Params.priceFrom }}</a>
+        <a class="os-btn" href="#versions">Compare versions</a>
       </div>
-      {{ with $cover }}
-      <div class="tk-hero-media">
-        <img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="{{ $.Title }}: {{ $.Params.tagline }}" fetchpriority="high">
-      </div>
-      {{ end }}
     </div>
-  </section>
+    {{ with .Resources.GetMatch "cover.*" }}
+    <img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="" fetchpriority="high">
+    {{ end }}
+  </header>
 
   {{ with .Params.problem }}
-  <section class="tk-section">
-    <p class="tk-eyebrow">// Why it exists</p>
-    <p class="tk-lede">{{ . }}</p>
-  </section>
+  <section class="os-section"><div class="os-about-band">
+    <h2 class="os-h2">What it does</h2>
+    <p>{{ . }}</p>
+  </div></section>
   {{ end }}
 
   {{ with .Params.steps }}
-  <section class="tk-section">
-    <h2 class="tk-h2">How it works</h2>
+  <section class="os-section">
+    <div class="os-section-head"><h2>How it works</h2></div>
     <ol class="tk-steps">
-      {{ range $i, $s := . }}
-      <li class="tk-step">
-        <span class="tk-step-num">{{ printf "%02d" (add $i 1) }}</span>
-        <h3>{{ $s.title }}</h3>
-        <p>{{ $s.text }}</p>
-      </li>
-      {{ end }}
+      {{ range . }}<li><h3>{{ .title }}</h3><p>{{ .text }}</p></li>{{ end }}
     </ol>
   </section>
   {{ end }}
 
   {{ with .Params.tiers }}
-  <section class="tk-section" id="tiers">
-    <h2 class="tk-h2">Choose your tier</h2>
+  <section class="os-section" id="versions">
+    <div class="os-section-head"><h2>Versions</h2></div>
     <div class="tk-tiers">
       {{ range . }}
       <div class="tk-tier{{ if .featured }} tk-tier--featured{{ end }}">
-        {{ if .featured }}<span class="tk-tier-badge">Most complete</span>{{ end }}
-        <p class="tk-tier-name">{{ .name }}</p>
+        <h3>{{ .name }}</h3>
         <p class="tk-tier-price">{{ .price }}</p>
-        <p class="tk-tier-summary">{{ .summary }}</p>
-        <ul class="tk-tier-list">
-          {{ range .features }}<li>{{ . }}</li>{{ end }}
-        </ul>
-        <a class="os-btn {{ if .featured }}os-btn-primary{{ else }}os-btn-ghost{{ end }} tk-tier-btn" href="{{ $buy }}" target="_blank" rel="noopener">Get {{ .name }} ↗</a>
+        <p>{{ .summary }}</p>
+        <ul>{{ range .features }}<li>{{ . }}</li>{{ end }}</ul>
+        <a class="os-btn{{ if .featured }} os-btn-primary{{ end }}" href="{{ $buy }}">Buy {{ .name }}</a>
       </div>
       {{ end }}
     </div>
-    <p class="tk-note">Both tiers are on one Gumroad page: choose your version at checkout.</p>
+    <p class="os-note" style="margin-top:1rem">Both versions are on one Gumroad page. Choose yours at checkout.</p>
   </section>
   {{ end }}
 
-  <section class="tk-section">
-    <h2 class="tk-h2">Everything in the kit</h2>
-    <div class="tk-table">{{ .Content }}</div>
-    <p class="tk-note">One download with both formats: Notion (Markdown + CSV) and Google Docs (DOCX + XLSX).</p>
+  <section class="os-section tk-table">
+    <div class="os-section-head"><h2>Everything in the kit</h2></div>
+    <div class="os-prose" data-pagefind-body>{{ .Content }}</div>
+    <p class="os-note" style="margin-top:1rem">One download with both formats: Notion (Markdown and CSV) and Google Docs (DOCX and XLSX).</p>
   </section>
 
-  <section class="tk-section tk-final">
-    <h2 class="tk-h2">{{ .Title }}</h2>
-    <p class="tk-tagline">{{ .Params.tagline }}</p>
-    <a class="os-btn os-btn-primary" href="{{ $buy }}" target="_blank" rel="noopener">Get it on Gumroad ↗</a>
-  </section>
-
-  {{ $others := where .Parent.Pages.ByWeight "Permalink" "ne" .Permalink }}
-  {{ with $others }}
-  <section class="tk-section">
-    <h2 class="tk-h2">More toolkits</h2>
-    <div class="tk-grid tk-grid--small">
-      {{ range . }}{{ partial "toolkit-card.html" . }}{{ end }}
-    </div>
+  {{ with where .Parent.Pages.ByWeight "Permalink" "ne" .Permalink }}
+  <section class="os-section">
+    <div class="os-section-head"><h2>Other toolkits</h2></div>
+    <div class="tk-grid">{{ range . }}{{ partial "toolkit-card.html" . }}{{ end }}</div>
   </section>
   {{ end }}
 </article>

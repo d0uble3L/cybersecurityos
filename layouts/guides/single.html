@@ -1,17 +1,11 @@
-{{ define "header" }}
-  {{ partial "site-header.html" . }}
-{{ end }}
-
 {{ define "main" }}
-  <div class="os-article-wrap">
+  <article class="os-article os-wrap">
     <header class="os-article-header">
-      <a href="{{ (site.GetPage "/guides").RelPermalink }}" class="os-article-back">&larr; All guides</a>
-      <p class="os-article-section">Guide</p>
+      <a href="{{ (site.GetPage "/guides").RelPermalink }}">All guides</a>
       <h1 class="os-article-title">{{ .Title }}</h1>
-      <div class="os-article-meta">
-        {{ with .Params.author | default .Site.Params.author }}<span class="os-article-author">by <strong>{{ . }}</strong></span>{{ end }}
-        {{ if not .Lastmod.IsZero }}<span class="os-article-meta-sep">·</span><span>Updated <time datetime="{{ .Lastmod.Format "2006-01-02" }}">{{ .Lastmod | time.Format "Jan 2, 2006" }}</time></span>{{ end }}
-      </div>
+      {{ if not .Lastmod.IsZero }}
+      <p class="os-article-meta">Updated <time datetime="{{ .Lastmod.Format "2006-01-02" }}">{{ .Lastmod | time.Format "January 2, 2006" }}</time></p>
+      {{ end }}
     </header>
 
     <div class="os-prose" data-pagefind-body>
@@ -45,5 +39,5 @@
     </div>
 
     {{ partial "author-bio.html" . }}
-  </div>
+  </article>
 {{ end }}

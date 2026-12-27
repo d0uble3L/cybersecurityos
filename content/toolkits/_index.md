@@ -1,7 +1,7 @@
 ---
-title: "Playbooks & Toolkits"
+title: "Toolkits"
 date: 2026-12-07
-description: "Claude-powered security kits you can put to work today. Each one comes in Notion and Google Docs formats, in two tiers."
+description: "Security templates and playbooks that work with Claude. Each kit comes in Notion and Google Docs."
 draft: false
 aliases: ["/docs/toolkits/"]
 cascade:

@@ -1,34 +1,95 @@
 {{ define "main" }}
-  {{/* Homepage hero is rendered inside site-header.html for the IsHome case */}}
+{{ $nl := site.Params.newsletter | default dict }}
+{{ $posts := where site.RegularPages "Section" "posts" }}
+{{/* Weekly issues are the dated os-weekly-YYYY-MM-DD posts; everything else is an article */}}
+{{ $issues := where $posts "File.ContentBaseName" "like" `^os-weekly-\d{4}` }}
+{{ $articles := $posts | complement $issues }}
 
-  {{/* Recent posts section */}}
-  {{ $mainSections := .Site.Params.mainSections | default (slice "post") }}
-  {{ range $mainSections }}
-    {{ $section := where $.Site.RegularPages "Section" "in" . }}
-    {{ if ge (len $section) 1 }}
+<div class="os-wrap">
+  <section class="os-home-top">
+    <div>
+      <h1 class="os-home-title">The week in security, and what to do about it</h1>
+      <p class="os-home-intro">
+        {{ $nl.name }} is a free Sunday email covering what attackers are exploiting,
+        how it worked, and what to check in your own environment.
+      </p>
+      <p class="os-home-intro">
+        I'm <a href="/about/">Michael Tayo</a>, a Security Engineering Manager and part-time
+        vCISO. I write it for people who run security, and people working their way in.
+      </p>
+      {{ partial "signup-form.html" (dict
+        "formID" $nl.heroformid
+        "placement" "hero"
+        "confirm" $nl.heroconfirmemail
+        "fine" (printf "Free. %s subscribers. Unsubscribe in one click." $nl.subscribers)
+      ) }}
+    </div>
+    {{ with index $issues 0 }}{{ partial "home-latest-issue.html" . }}{{ end }}
+  </section>
+</div>
 
-      <section style="max-width:1200px; margin:0 auto; padding:3rem 1.5rem 1rem;">
-        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:1.75rem; border-bottom:1px solid var(--os-border); padding-bottom:1rem;">
-          <div>
-            <p style="font-family:var(--os-font-mono);font-size:.68rem;color:var(--os-green);letter-spacing:.16em;text-transform:uppercase;margin:0 0 .3rem;">// Latest Intelligence</p>
-            <h2 style="font-family:var(--os-font-heading);font-size:1.1rem;color:var(--os-text);margin:0;">Recent Posts</h2>
-          </div>
-          {{ with $.Site.GetPage "section" . }}
-            <a href="{{ .RelPermalink }}" class="os-btn os-btn-ghost" style="font-size:.72rem;">View All →</a>
-          {{ end }}
-        </div>
+<section class="os-section" aria-labelledby="home-articles">
+  <div class="os-wrap">
+    <div class="os-section-head">
+      <h2 id="home-articles">Recent articles</h2>
+      <a href="/posts/">All posts</a>
+    </div>
+    <div class="os-lead-grid">
+      {{ with index $articles 0 }}
+      <article class="os-lead">
+        <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+        <p>{{ .Description }}</p>
+        <p class="os-row-meta">{{ partial "post-meta.html" . }}</p>
+      </article>
+      {{ end }}
+      <ul class="os-rows">
+        {{ range first 4 (after 1 $articles) }}
+        <li class="os-row">
+          <h3 class="os-row-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+          <p class="os-row-meta">{{ partial "post-meta.html" . }}</p>
+        </li>
+        {{ end }}
+      </ul>
+    </div>
+  </div>
+</section>
 
-        <!-- Featured cards grid -->
-        <div class="os-card-grid" style="padding:0; margin:0;">
-          {{ range first 6 $section }}
-            {{ .Render "summary" }}
-          {{ end }}
-        </div>
-      </section>
+{{ with site.GetPage "/guides" }}
+<section class="os-section" aria-labelledby="home-guides">
+  <div class="os-wrap">
+    <div class="os-section-head">
+      <h2 id="home-guides">Start with a topic</h2>
+      <a href="{{ .RelPermalink }}">All guides</a>
+    </div>
+    <ul class="os-columns os-columns--pairs">
+      {{ range .RegularPages }}
+      <li>
+        <h3><a href="{{ .RelPermalink }}">{{ .Params.short_title | default .Title }}</a></h3>
+        <p>{{ .Description }}</p>
+      </li>
+      {{ end }}
+    </ul>
+  </div>
+</section>
+{{ end }}
 
-    {{ end }}
-  {{ end }}
+{{ partial "home-kev.html" . }}
+{{ partial "home-products.html" . }}
 
-  {{ partial "home-toolkits.html" . }}
-  {{ partial "home-store.html" . }}
+<section class="os-section" aria-labelledby="home-about">
+  <div class="os-wrap">
+    <div class="os-about-band">
+      <h2 class="os-h2" id="home-about">Who writes this</h2>
+      <p>
+        My day job is running security programs: vulnerability management, cloud and application
+        security, detection and response. I also work part-time as a vCISO for startups and small
+        businesses, sit on the CyberRisk Alliance editorial panel, and hold the CISSP.
+      </p>
+      <p>
+        <a href="/about/">More about me</a>, or
+        <a href="/contact/">get in touch</a> about speaking or vCISO work.
+      </p>
+    </div>
+  </div>
+</section>
 {{ end }}

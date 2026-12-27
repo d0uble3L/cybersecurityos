@@ -14,8 +14,7 @@
 {{ with $hubs | uniq }}
 <aside class="os-guide-callout" aria-label="Part of a guide">
   {{ range . }}
-    <p><span class="os-guide-callout-eyebrow">Part of the guide</span>
-    <a href="{{ .RelPermalink }}">{{ .Title }}</a>: {{ .Params.callout | default .Description }}</p>
+    <p>This post is part of a guide: <a href="{{ .RelPermalink }}">{{ .Title }}</a>.</p>
   {{ end }}
 </aside>
 {{ end }}

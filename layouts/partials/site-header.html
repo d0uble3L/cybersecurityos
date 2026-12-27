@@ -1,76 +1,22 @@
-{{/* Futuristic sticky nav — overrides themes/ananke/layouts/partials/site-header.html */}}
-<header>
-  <nav class="os-nav" role="navigation" aria-label="Main navigation">
-    <!-- Brand -->
-    <a href="{{ .Site.Home.RelPermalink }}" class="os-nav-brand" aria-label="{{ .Site.Title }}">
-      <span class="os-nav-brand-prompt">~/</span>
-      {{ .Site.Title | upper }}
-      <span class="os-cursor" aria-hidden="true"></span>
-    </a>
-
-    <!-- Desktop nav links -->
+{{/* Site header — overrides themes/ananke/layouts/partials/site-header.html */}}
+<header class="os-header">
+  <nav class="os-nav os-wrap" aria-label="Main">
+    <a href="{{ site.Home.RelPermalink }}" class="os-nav-brand">{{ site.Title }}</a>
+    <button class="os-nav-toggle" type="button" aria-expanded="false" aria-controls="os-nav-links">Menu</button>
     <ul class="os-nav-links" id="os-nav-links">
-      {{ range .Site.Menus.main }}
-      <li>
-        <a href="{{ .URL }}"{{ if eq $.RelPermalink .URL }} class="active"{{ end }}>
-          {{ .Name }}
-        </a>
-      </li>
+      {{ range site.Menus.main }}
+      <li><a href="{{ .URL }}"{{ if eq $.RelPermalink .URL }} aria-current="page"{{ end }}>{{ .Name }}</a></li>
       {{ end }}
-      <li>
-        <a href="https://store.cybersecurityos.net/" class="os-nav-cta" target="_blank" rel="noopener">
-          Store ↗
-        </a>
-      </li>
+      <li><a href="{{ site.Params.storeURL }}" class="os-nav-store">Store</a></li>
     </ul>
-
-    <!-- Mobile toggle -->
-    <button class="os-nav-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
   </nav>
-
-  {{/* Page-level hero — shown on non-homepage pages that have a title.
-       Skipped on single posts, guides and toolkits: their layouts render their
-       own article header, and showing both put two H1s on every post. */}}
-  {{ if and .Title (not .IsHome) (not (and .IsPage (in (slice "posts" "guides" "toolkits") .Type))) }}
-  <div class="os-page-header">
-    <div class="os-page-header-content">
-      <p style="font-family:var(--os-font-mono);font-size:.68rem;color:var(--os-green);letter-spacing:.16em;text-transform:uppercase;margin:0 0 .5rem;">
-        {{ .CurrentSection.Title | default .Section }}
-      </p>
-      <h1>{{ .Title }}</h1>
-      {{ with .Params.description }}<p>{{ . }}</p>{{ end }}
-    </div>
-  </div>
-  {{ end }}
-
-  {{/* Homepage hero: headline, newsletter signup, telemetry */}}
-  {{ if .IsHome }}
-  <div class="os-hero">
-    <div class="os-hero-grid" aria-hidden="true"></div>
-    <div class="os-hero-glow" aria-hidden="true"></div>
-    <div class="os-hero-content">
-      <p class="os-hero-eyebrow">// Security Intelligence · Weekly OS</p>
-      <h1 class="os-hero-title">
-        Built for Security Engineers.<br>
-        Powered by <em>Systems Thinking</em>.
-      </h1>
-      <p class="os-hero-desc">
-        Mental models, leadership frameworks, and threat intelligence for CISOs,
-        security engineers, and the next generation of cyber leaders.
-      </p>
-      {{ $nl := site.Params.newsletter | default dict }}
-      {{ partial "signup-form.html" (dict
-        "formID" $nl.heroformid
-        "placement" "hero"
-        "confirm" $nl.heroconfirmemail
-        "pitch" (printf "%s lands %s — join %s security engineers and leaders." ($nl.name | default "OS Weekly") ($nl.cadence | default "every week") ($nl.subscribers | default "hundreds of"))
-      ) }}
-      <div class="os-hero-actions">
-        <a href="/posts/" class="os-btn os-btn-ghost">Read the OS →</a>
-        <a href="/docs/" class="os-btn os-btn-ghost">View Docs</a>
-      </div>
-      {{ partial "home-stats.html" . }}
-    </div>
-  </div>
-  {{ end }}
 </header>
+
+{{/* Title block for pages whose own layout doesn't render an H1. */}}
+{{ $ownTitle := or .IsHome (eq .Kind "404") (and .IsPage (in (slice "posts" "guides" "toolkits" "founding-member" "stay") .Type)) (in (slice "labs-landing" "spectra-landing" "labs-doc" "spectra-doc") .Layout) }}
+{{ if and .Title (not $ownTitle) }}
+<div class="os-page-header os-wrap">
+  <h1>{{ .Title }}</h1>
+  {{ with .Params.intro | default .Params.description }}<p>{{ . }}</p>{{ end }}
+</div>
+{{ end }}

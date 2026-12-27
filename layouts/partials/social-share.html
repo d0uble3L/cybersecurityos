@@ -1,0 +1,5 @@
+{{ if not ($.Param "disable_share") }}
+<p>Share on
+  <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ .Permalink }}">LinkedIn</a> or
+  <a href="https://x.com/intent/post?url={{ .Permalink }}&text={{ .Title }}&via={{ site.Params.social.twitter }}">X</a></p>
+{{ end }}

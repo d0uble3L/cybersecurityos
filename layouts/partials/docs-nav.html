@@ -1,0 +1,11 @@
+{{/* Docs sidebar. Context: dict "page" . "root" section "groups" slice of dict "name" "pages" */}}
+{{ $page := .page }}
+<aside class="os-docs-nav">
+  <a href="{{ .root.RelPermalink }}">{{ .root.Title }} overview</a>
+  {{ range .groups }}
+  <h2>{{ .name }}</h2>
+  <ul>
+    {{ range .pages }}<li><a href="{{ .RelPermalink }}"{{ if eq .RelPermalink $page.RelPermalink }} aria-current="page"{{ end }}>{{ .Params.navTitle | default .Title }}</a></li>{{ end }}
+  </ul>
+  {{ end }}
+</aside>

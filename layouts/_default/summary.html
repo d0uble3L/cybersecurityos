@@ -1,43 +1,8 @@
-{{/* Post card — used in list.html and index.html card grid */}}
-{{ $featuredURL := partial "func/GetFeaturedImage.html" . }}
-{{ $featuredRes := partial "func/GetFeaturedImageObject.html" . }}
-{{/* Card label: first category (e.g. "OS Weekly", "AI and Security"), else the section */}}
-{{ $label := .CurrentSection.Title | default .Section }}
-{{ with .GetTerms "categories" }}{{ $label = (index . 0).LinkTitle }}{{ end }}
-
-<article class="os-card">
-  {{ if or $featuredRes $featuredURL }}
-    <a href="{{ .RelPermalink }}" tabindex="-1" aria-hidden="true">
-      {{ partial "func/ResponsiveImage.html" (dict
-          "resource" $featuredRes
-          "url"      $featuredURL
-          "alt"      .Title
-          "class"    "os-card-img") }}
-    </a>
-  {{ else }}
-    <a href="{{ .RelPermalink }}" tabindex="-1" aria-hidden="true" class="os-card-img os-card-img--placeholder">
-      <span>{{ $label }}</span>
-    </a>
-  {{ end }}
-
-  <div class="os-card-body">
-    <p class="os-card-section">{{ $label }}</p>
-
-    <a href="{{ .RelPermalink }}" class="os-card-title">{{ .Title }}</a>
-
-    <p class="os-card-excerpt">{{ .Summary | plainify | truncate 120 }}</p>
-
-    {{/* Tags: site-wide tags hidden, capped at 3 to keep card heights consistent */}}
-    {{ partial "tags.html" (dict "page" . "limit" 3 "exclude" site.Params.cardtagexclude) }}
-
-    {{/* Card footer */}}
-    <div class="os-card-footer">
-      {{ if not .Date.IsZero }}
-        <span class="os-card-date">
-          {{ .Date | time.Format "Jan 2006" }}{{ if .Site.Params.show_reading_time }} · {{ .ReadingTime }}m{{ end }}
-        </span>
-      {{ end }}
-      <a href="{{ .RelPermalink }}" class="os-card-link">Read</a>
-    </div>
+{{/* One post in an archive or related list: date, title, description. */}}
+<li class="os-row">
+  <div class="os-row-date"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format "Jan 2, 2006" }}</time></div>
+  <div>
+    <h2 class="os-row-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+    <p class="os-row-text">{{ .Description | default (.Summary | plainify | truncate 180) }}</p>
   </div>
-</article>
+</li>
