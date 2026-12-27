@@ -1,6 +1,8 @@
 {{ define "main" }}
 <div class="os-page-body os-wrap">
   {{ if eq .Type "posts" }}
+  {{/* Section text, if any (e.g. /posts/features/ lists talks and podcasts) */}}
+  {{ with .Content }}<div class="os-prose os-section-prose" data-pagefind-body>{{ . }}</div>{{ end }}
   {{/* Topic links: categories with at least three posts */}}
   <ul class="os-filters" aria-label="Browse by topic">
     {{ range site.Taxonomies.categories.ByCount }}{{ if ge .Count 3 }}
@@ -13,7 +15,7 @@
   {{ template "_internal/pagination.html" . }}
   {{ else }}
   {{/* Standalone sections such as About, Contact and Docs */}}
-  <div class="os-prose" style="max-width:var(--os-read);margin-top:0" data-pagefind-body>{{ .Content }}</div>
+  <div class="os-prose os-section-prose" data-pagefind-body>{{ .Content }}</div>
   {{ end }}
 </div>
 {{ end }}

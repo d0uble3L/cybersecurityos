@@ -41,7 +41,7 @@ it's enforced straight away. A starting point:
 
 ```text
 default-src 'self';
-script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://theghettoflower.kit.com https://f.convertkit.com https://*.disqus.com https://*.disquscdn.com https://static.ads-twitter.com;
+script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cybersecurityos.kit.com https://f.convertkit.com https://*.disqus.com https://*.disquscdn.com https://static.ads-twitter.com;
 style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://*.disquscdn.com;
 font-src 'self' https://fonts.gstatic.com;
 img-src 'self' data: https:;

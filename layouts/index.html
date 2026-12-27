@@ -38,7 +38,7 @@
       {{ with index $articles 0 }}
       <article class="os-lead">
         <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
-        <p>{{ .Description }}</p>
+        {{ with .Description | default (.Summary | plainify | truncate 180) }}<p>{{ . }}</p>{{ end }}
         <p class="os-row-meta">{{ partial "post-meta.html" . }}</p>
       </article>
       {{ end }}
