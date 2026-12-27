@@ -1,0 +1,25 @@
+{{/* Toolkits (content/toolkits) and store products (params.storeProducts) as one price list */}}
+<section class="os-section" aria-labelledby="home-products">
+  <div class="os-wrap">
+    <div class="os-section-head">
+      <h2 id="home-products">Toolkits and courses</h2>
+      <a href="{{ site.Params.storeURL }}">Everything in the store</a>
+    </div>
+    <ul class="os-price-list">
+      {{ with site.GetPage "/toolkits" }}{{ range .Pages.ByWeight }}
+      <li><a href="{{ .RelPermalink }}">
+        <span class="os-price-name">{{ .Title }}</span>
+        <span class="os-price-text">{{ .Params.tagline }}</span>
+        <span class="os-price">From {{ strings.TrimPrefix "From " .Params.priceFrom }}</span>
+      </a></li>
+      {{ end }}{{ end }}
+      {{ range site.Params.storeproducts }}
+      <li><a href="{{ .url }}">
+        <span class="os-price-name">{{ .name }}</span>
+        <span class="os-price-text">{{ .blurb }}</span>
+        <span class="os-price">{{ .price }}</span>
+      </a></li>
+      {{ end }}
+    </ul>
+  </div>
+</section>

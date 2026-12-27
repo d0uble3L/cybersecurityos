@@ -1,49 +1,13 @@
-{{/* CVE-style severity tag badges.
-  Usage: partial "tags.html" . — render all tags for the page
-         partial "tags.html" (dict "page" . "limit" 4) — cap tags shown, with a "+N" overflow badge
-         partial "tags.html" (dict "page" . "limit" 3 "exclude" (slice "cybersecurity")) — also skip tags (case-insensitive)
-*/}}
-{{ $page := . }}
-{{ $limit := 0 }}
-{{ $exclude := slice }}
-{{ if reflect.IsMap . }}
-  {{ $page = .page }}
-  {{ $limit = .limit | default 0 }}
-  {{ with .exclude }}{{ $exclude = . }}{{ end }}
-{{ end }}
+{{/* Plain tag links. Tags that sit on nearly every post are skipped
+     (params.cardTagExclude). Context: a page. */}}
+{{ $exclude := site.Params.cardtagexclude | default slice }}
 {{ $terms := slice }}
-{{ range $page.GetTerms "tags" }}
+{{ range .GetTerms "tags" }}
   {{ if not (in $exclude (lower .LinkTitle)) }}{{ $terms = $terms | append . }}{{ end }}
 {{ end }}
-{{ if $terms }}
+{{ with $terms }}
+<p>Filed under</p>
 <ul class="os-tags">
-  {{ $shown := $terms }}
-  {{ if and (gt $limit 0) (gt (len $terms) $limit) }}
-    {{ $shown = first $limit $terms }}
-  {{ end }}
-  {{ range $shown }}
-    {{ $slug := .LinkTitle | lower }}
-    {{ $class := "os-tag" }}
-    {{/* Map tag keywords to severity color classes */}}
-    {{ if or (in $slug "ciso") (in $slug "leadership") (in $slug "cybersecurityos") (in $slug "security") }}
-      {{ $class = "os-tag os-tag--green" }}
-    {{ else if or (in $slug "threat") (in $slug "malware") (in $slug "exploit") (in $slug "ransomware") (in $slug "breach") }}
-      {{ $class = "os-tag os-tag--amber" }}
-    {{ else if or (in $slug "ai") (in $slug "automation") (in $slug "grc") (in $slug "compliance") }}
-      {{ $class = "os-tag os-tag--purple" }}
-    {{ else if or (in $slug "critical") (in $slug "vulnerability") (in $slug "zero-day") }}
-      {{ $class = "os-tag os-tag--red" }}
-    {{ end }}
-    <li class="list" style="display:inline;">
-      <a href="{{ .RelPermalink }}" class="{{ $class }}" data-tag="{{ $slug }}">
-        {{- .LinkTitle -}}
-      </a>
-    </li>
-  {{ end }}
-  {{ if and (gt $limit 0) (gt (len $terms) $limit) }}
-    <li class="list" style="display:inline;">
-      <span class="os-tag os-tag--more">+{{ sub (len $terms) $limit }}</span>
-    </li>
-  {{ end }}
+  {{ range . }}<li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>{{ end }}
 </ul>
 {{ end }}

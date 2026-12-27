@@ -6,7 +6,7 @@ draft: false
 weight: 1
 aliases: ["/docs/toolkits/threat-model-copilot/"]
 tagline: "A first-pass threat model for every design doc, in minutes."
-audience: "Security engineering and AppSec leaders"
+audience: "security engineering and AppSec leaders"
 priceFrom: "$79"
 gumroad: "https://cybersecurityos.gumroad.com/l/threat-model-copilot"
 problem: "Most security teams can't review every design before it ships. Threat Model Copilot changes who does the first pass: a developer fills in a short design intake, Claude produces a draft threat model, and a 0–10 risk score decides who reviews it. Security spends its time on the risky designs and starts from a full draft instead of a blank page."

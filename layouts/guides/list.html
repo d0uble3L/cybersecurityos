@@ -1,0 +1,12 @@
+{{ define "main" }}
+<div class="os-page-body os-wrap">
+  <ul class="os-rows">
+    {{ range .RegularPages }}
+    <li class="os-row">
+      <h2 class="os-row-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+      <p class="os-row-text">{{ .Description }}</p>
+    </li>
+    {{ end }}
+  </ul>
+</div>
+{{ end }}

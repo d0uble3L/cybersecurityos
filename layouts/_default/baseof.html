@@ -2,12 +2,11 @@
 <html lang="{{ site.LanguageCode | default site.Language.Lang  }}" {{- with partialCached "func/GetLanguageDirection" "GetLanguageDirection" }} dir="{{ . }}" {{- end }}>
   <head>
     <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
     {{/* NOTE: the Site's title, and if there is a page title, that is set too.
          Set `seo_title` in front matter to use a shorter, search-focused <title>
          while the on-page H1 keeps the full `title`. */}}
     <title>{{ block "title" . }}{{ if .IsHome }}{{ site.Params.hometitle | default site.Title }}{{ else }}{{ with .Params.seo_title | default .Params.Title }}{{ . }} | {{ end }}{{ .Site.Title }}{{ end }}{{ end }}</title>
-    <meta name="viewport" content="width=device-width,minimum-scale=1">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
     {{/* Security headers GitHub Pages can't send. Only the ones that work as
          <meta> live here; HSTS, X-Frame-Options etc. need a proxy (see
          ops/security-headers.md). */}}
@@ -44,12 +43,9 @@
       ">
     {{ end }}
 
-    <!-- Critical font connections (early so browser starts DNS+TCP before CSS parse) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Share+Tech+Mono&family=Inter:wght@400;500;600&display=swap">
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Share+Tech+Mono&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-    <!-- CybersecurityOS design system -->
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/newsreader-latin-wght-normal.woff2" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/public-sans-latin-wght-normal.woff2" crossorigin>
+    <script>document.documentElement.classList.add('js')</script>
     {{/* Fingerprinted so every deploy gets a new URL and no browser or CDN serves a stale copy */}}
     {{ $css := resources.Get "css/cybersecurityos.css" | minify | fingerprint }}
     {{ if $css }}<link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}" crossorigin="anonymous">{{ end }}
@@ -86,28 +82,16 @@
 	{{ block "head" . }}{{ partial "head-additions.html" . }}{{ end }}
   </head>
 
-  <body class="ma0{{ with getenv "HUGO_ENV" }} {{ . }}{{ end }}">
+  <body>
     <a class="os-skip-link" href="#main-content">Skip to main content</a>
-    <div id="os-progress"></div>
 
     {{ block "header" . }}{{ partial "site-header.html" .}}{{ end }}
-    <main id="main-content" class="pb7" role="main">
+    <main id="main-content">
       {{ block "main" . }}{{ end }}
     </main>
     {{ block "footer" . }}{{ partialCached "site-footer.html" . }}{{ end }}
     {{ partial "gumroad-attribution.html" . }}
     <script>
-      // Reading progress bar
-      (function(){
-        var bar = document.getElementById('os-progress');
-        if (!bar) return;
-        function update() {
-          var s = document.documentElement;
-          var pct = s.scrollTop / (s.scrollHeight - s.clientHeight) * 100;
-          bar.style.width = Math.min(pct, 100) + '%';
-        }
-        window.addEventListener('scroll', update, { passive: true });
-      })();
       // Mobile nav toggle
       (function(){
         var toggle = document.querySelector('.os-nav-toggle');
@@ -158,8 +142,10 @@
         });
       })();
     </script>
-    <!-- Kit: popup, form 8170414 (late load — fires after page is interactive).
-         Inline signups (hero, footer) are native forms in layouts/partials/signup-form.html. -->
-    <script async data-uid="216ee976c6" src="https://theghettoflower.kit.com/216ee976c6/index.js"></script>
+    {{/* Kit popup, form 8170414. Loaded late and kept off the docs and membership pages.
+         The hero and footer signups are native forms (partials/signup-form.html). */}}
+    {{ if not (or (eq .Section "docs") (eq .Type "founding-member")) }}
+    <script async data-uid="216ee976c6" src="https://cybersecurityos.kit.com/216ee976c6/index.js"></script>
+    {{ end }}
   </body>
 </html>

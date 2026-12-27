@@ -1,6 +1,6 @@
 ---
-title: "You're staying. Good call."
-description: "Thanks for staying with CybersecurityOS — here's everything you have access to."
+title: "You're still on the list"
+description: "Thanks for staying subscribed to OS Weekly. Here's what else is free on the site."
 type: "stay"
 draft: false
 slug: "stay"

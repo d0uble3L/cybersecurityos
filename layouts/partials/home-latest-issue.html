@@ -1,0 +1,21 @@
+{{/* Contents of the newest OS Weekly issue, read from its own story headings.
+     Context: the issue page. */}}
+{{ $stories := slice }}
+{{ range .Fragments.Headings }}
+  {{ range .Headings }}
+    {{ range .Headings }}{{ if eq .Level 3 }}{{ $stories = $stories | append . }}{{ end }}{{ end }}
+  {{ end }}
+{{ end }}
+{{ $page := . }}
+<aside class="os-issue" aria-labelledby="latest-issue">
+  <p class="os-issue-date">This week's issue, <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format "January 2" }}</time></p>
+  <h2 class="os-issue-title" id="latest-issue"><a href="{{ .RelPermalink }}">{{ .Title | strings.TrimPrefix "OS Weekly: " }}</a></h2>
+  {{ with $stories }}
+  <ul class="os-issue-list">
+    {{ range first 5 . }}<li><a href="{{ $page.RelPermalink }}#{{ .ID }}">{{ .Title | plainify | htmlUnescape }}</a></li>{{ end }}
+  </ul>
+  {{ else }}
+  <p class="os-row-text">{{ .Description }}</p>
+  {{ end }}
+  <p class="os-issue-more"><a href="/categories/os-weekly/">Past issues</a></p>
+</aside>

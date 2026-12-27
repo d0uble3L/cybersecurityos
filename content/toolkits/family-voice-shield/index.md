@@ -6,7 +6,7 @@ draft: false
 weight: 2
 aliases: ["/docs/toolkits/family-voice-shield/"]
 tagline: "Stop AI voice-clone scams before they reach your bank account."
-audience: "Families, parents and grandparents"
+audience: "families, parents and grandparents"
 priceFrom: "$19"
 gumroad: "https://cybersecurityos.gumroad.com/l/family-voice-shield"
 problem: "A scammer can copy someone's voice from a short clip and call a relative, crying and asking for money. You can't stop voices being cloned, but you can make the clone useless. Family Voice Shield helps your family agree, in advance, how to check that a call is real, so nobody has to decide under pressure. No technical skills needed."

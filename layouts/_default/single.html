@@ -1,115 +1,67 @@
-{{ define "header" }}
-  {{/* Single posts use the standard nav-only header, no page hero */}}
-  {{ partial "site-header.html" . }}
-{{ end }}
-
 {{ define "main" }}
   {{ $featuredURL := partial "func/GetFeaturedImage.html" . }}
   {{ $featuredRes := partial "func/GetFeaturedImageObject.html" . }}
-  <div class="os-article-wrap">
-
-    <!-- Article header -->
+  {{ $issue := findRE `^os-weekly-\d{4}` .File.ContentBaseName }}
+  <article class="os-article os-wrap">
     <header class="os-article-header">
-      {{ with .CurrentSection }}
-        {{ if not .IsHome }}
-        <a href="{{ .RelPermalink }}" class="os-article-back">&larr; Back to {{ .Title | default $.Section }}</a>
-        {{ end }}
-      {{ end }}
-      <p class="os-article-section">
-        {{ .CurrentSection.Title | default .Section }}
-      </p>
+      {{ if $issue }}
+        <a href="/categories/os-weekly/">OS Weekly</a>
+      {{ else }}{{ with .CurrentSection }}
+        <a href="{{ .RelPermalink }}">All {{ lower .Title }}</a>
+      {{ end }}{{ end }}
       <h1 class="os-article-title">{{ .Title }}</h1>
-
-      <!-- Meta row -->
-      <div class="os-article-meta">
-        {{ with .Params.author | default .Site.Params.author }}
-          <span class="os-article-author">
-            by <strong>
-              {{- if reflect.IsSlice . -}}
-                {{ delimit . ", " | markdownify }}
-              {{- else -}}
-                {{ . | markdownify }}
-              {{- end -}}
-            </strong>
-          </span>
-          <span class="os-article-meta-sep">·</span>
-        {{ end }}
-
-        {{ if not .Date.IsZero }}
-          <time datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">
-            {{ .Date | time.Format (default "Jan 2, 2006" .Site.Params.date_format) }}
-          </time>
-          <span class="os-article-meta-sep">·</span>
-        {{ end }}
-
-        {{ if or (eq (.Param "show_reading_time") true) }}
-          <span>{{ .ReadingTime }} min read</span>
-          <span class="os-article-meta-sep">·</span>
-          <span>{{ .WordCount }} words</span>
-        {{ end }}
-      </div>
-
-      <!-- Tags -->
-      {{ partial "tags.html" . }}
+      <p class="os-article-meta">
+        {{- with .Params.author | default site.Params.author }}<span>{{ if reflect.IsSlice . }}{{ delimit . ", " }}{{ else }}{{ . }}{{ end }}</span>{{ end -}}
+        {{ partial "post-meta.html" . }}</p>
     </header>
 
-    <!-- Featured image (LCP element — load eagerly) -->
+    {{/* Featured image (LCP element, loaded eagerly) */}}
     {{ if or $featuredRes $featuredURL }}
     <div class="os-article-image">
-      {{ partial "func/ResponsiveImage.html" (dict
-          "resource" $featuredRes
-          "url"      $featuredURL
-          "alt"      .Title
-          "class"    "os-article-feat-img"
-          "lazy"     false) }}
+      {{ partial "func/ResponsiveImage.html" (dict "resource" $featuredRes "url" $featuredURL "alt" "" "lazy" false) }}
     </div>
     {{ end }}
 
-    <!-- Article body -->
+    {{ if and (gt .WordCount 900) (gt (len (findRE `<li>` .TableOfContents)) 3) }}
+    <details class="os-toc">
+      <summary>In this {{ cond (gt (len $issue) 0) "issue" "article" }}</summary>
+      {{ .TableOfContents }}
+    </details>
+    {{ end }}
+
     <div class="os-prose" data-pagefind-body>
       {{ .Content }}
     </div>
 
-    <!-- Bottom tags -->
-    <div style="margin-top:3rem; padding-top:1.5rem; border-top:1px solid var(--os-border);">
+    <div class="os-article-end">
       {{ partial "tags.html" . }}
       {{ partial "social-share.html" . }}
     </div>
 
-    <!-- Guide membership (internal links to topic hubs) -->
     {{ partial "guide-callout.html" . }}
-
-    <!-- Author bio (E-E-A-T signal) -->
     {{ partial "author-bio.html" . }}
 
-    <!-- Related posts (prefer same-section matches, fall back to site-wide) -->
-    {{ $sectionPages := where .Site.RegularPages "Section" .Section }}
-    {{ $sectionRelated := $sectionPages.Related . | first 3 }}
-    {{ $related := $sectionRelated }}
+    {{/* Related posts: same section first, then site-wide */}}
+    {{ $related := (where site.RegularPages "Section" .Section).Related . | first 3 }}
     {{ if lt (len $related) 3 }}
-      {{ $more := .Site.RegularPages.Related . | first 3 }}
-      {{ $related = (union $sectionRelated $more) | first 3 }}
+      {{ $related = (union $related (site.RegularPages.Related . | first 3)) | first 3 }}
     {{ end }}
     {{ with $related }}
-    <aside class="os-related" aria-label="Related posts">
-      <h2 class="os-related-heading">Related Posts</h2>
-      <div class="os-related-grid">
+    <aside class="os-related" aria-labelledby="related">
+      <h2 id="related">Read next</h2>
+      <ul class="os-rows">
         {{ range . }}
-          {{ .Render "summary" }}
+        <li class="os-row">
+          <h3 class="os-row-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+          <p class="os-row-meta">{{ partial "post-meta.html" . }}</p>
+        </li>
         {{ end }}
-      </div>
+      </ul>
     </aside>
     {{ end }}
 
-    <!-- Comments -->
-    <div style="margin-top:2.5rem;">
-      {{ if .Site.Config.Services.Disqus.Shortname }}
-        {{ template "_internal/disqus.html" . }}
-      {{ end }}
-      {{ if .Site.Params.commentoEnable }}
-        {{ partial "commento.html" . }}
-      {{ end }}
-    </div>
-
-  </div>
+    {{ if site.Config.Services.Disqus.Shortname }}
+    <div class="os-comments">{{ template "_internal/disqus.html" . }}</div>
+    {{ end }}
+  </article>
 {{ end }}

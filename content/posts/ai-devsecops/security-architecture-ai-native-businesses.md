@@ -221,6 +221,6 @@ Pick the path that fits where you are.
 CyberSHIELD vCISO gives startups and SMBs security leadership without a full-time hire: a risk assessment, a 90-day roadmap, and ongoing guidance as your AI footprint grows. Start with a call about what you're building.
 {{< /cta >}}
 
-{{< cta eyebrow="If you're building your career" title="Start with a free lab, then go deeper" button="Start Lab 1 free →" url="/docs/cybershield-labs/ai-application-safety/" secondary="Lock in $10/mo membership" secondaryURL="/membership/" >}}
-Lab 1 covers the first two controls in this post: treating retrieved content as untrusted and enforcing tool permissions outside the model. When you want the deeper playbooks, templates, and monthly Q&A behind posts like this one, OS Membership is $10 a month at the founding price, locked for life. The founding price ends at midnight on Dec 25 (CT); new members pay $15 a month after that.
+{{< cta eyebrow="If you're building your career" title="Start with a free lab, then go deeper" button="Start Lab 1 free →" url="/docs/cybershield-labs/ai-application-safety/" secondary="See membership" secondaryURL="/membership/" >}}
+Lab 1 covers the first two controls in this post: treating retrieved content as untrusted and enforcing tool permissions outside the model. When you want the deeper playbooks, templates, and monthly Q&A behind posts like this one, OS Membership is $15 a month.
 {{< /cta >}}

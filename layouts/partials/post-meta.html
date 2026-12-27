@@ -1,0 +1,2 @@
+{{/* Date and reading time. Context: a page. */}}
+<span><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format "January 2, 2006" }}</time></span><span>{{ .ReadingTime }} min read</span>
