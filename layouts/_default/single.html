@@ -6,9 +6,10 @@
     <header class="os-article-header">
       {{ if $issue }}
         <a href="/categories/os-weekly/">OS Weekly</a>
-      {{ else }}{{ with .CurrentSection }}
+      {{ else }}{{ with .CurrentSection }}{{ if not .IsHome }}
+        {{/* No back link for root-level pages: their section is the homepage */}}
         <a href="{{ .RelPermalink }}">All {{ lower .Title }}</a>
-      {{ end }}{{ end }}
+      {{ end }}{{ end }}{{ end }}
       <h1 class="os-article-title">{{ .Title }}</h1>
       <p class="os-article-meta">
         {{- with .Params.author | default site.Params.author }}<span>{{ if reflect.IsSlice . }}{{ delimit . ", " }}{{ else }}{{ . }}{{ end }}</span>{{ end -}}
