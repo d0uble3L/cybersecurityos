@@ -1,0 +1,5 @@
+{{/* Starting price for a toolkit, without a "From " prefix (e.g. "$79").
+     Uses priceFrom, else the first tier's price, else "". Context: a toolkit page. */}}
+{{ $price := .Params.priceFrom | default "" }}
+{{ if not $price }}{{ with .Params.tiers }}{{ $price = (index . 0).price | default "" }}{{ end }}{{ end }}
+{{ return strings.TrimPrefix "From " $price }}
