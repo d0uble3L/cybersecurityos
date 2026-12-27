@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif">
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#21262d" stroke-width="0.7"/>
+    </pattern>
+  </defs>
+
+  <rect width="800" height="420" fill="#0d1117"/>
+  <rect width="800" height="420" fill="url(#grid)"/>
+  <rect x="0" y="0" width="800" height="4" fill="#00ff88"/>
+  <rect x="52" y="56" width="4" height="254" rx="2" fill="#00ff88"/>
+
+  <!-- Chip and date -->
+  <rect x="72" y="56" width="106" height="22" rx="11" fill="#0d1117" stroke="#00ff88" stroke-width="1"/>
+  <text x="125" y="71" font-size="9.5" fill="#00ff88" text-anchor="middle" letter-spacing="2" font-weight="600">OS-WEEKLY</text>
+  <text x="188" y="71" font-size="9.5" fill="#7d8590" letter-spacing="1">DEC 6, 2026</text>
+
+  <!-- Title -->
+  <text x="72" y="128" font-size="24" fill="#e6edf3" font-weight="800" letter-spacing="-0.5">AI Attack Tools,</text>
+  <text x="72" y="166" font-size="24" fill="#e6edf3" font-weight="800" letter-spacing="-0.5">Crypto Deadlines &amp;</text>
+  <text x="72" y="204" font-size="24" fill="#00ff88" font-weight="800" letter-spacing="-0.5">40 PLC Bugs</text>
+  <rect x="72" y="222" width="280" height="2" rx="1" fill="#21262d"/>
+  <text x="72" y="250" font-size="14" fill="#9aa4af">When attackers and researchers speed up.</text>
+
+  <!-- Tags -->
+  <rect x="72" y="272" width="83" height="22" rx="11" fill="#0d1117" stroke="#00cc6a" stroke-width="1"/>
+  <text x="113.5" y="287" font-size="10" fill="#00cc6a" text-anchor="middle">AI Security</text>
+  <rect x="165" y="272" width="46" height="22" rx="11" fill="#0d1117" stroke="#ff5f56" stroke-width="1"/>
+  <text x="188.0" y="287" font-size="10" fill="#ff5f56" text-anchor="middle">KEV</text>
+  <rect x="221" y="272" width="79" height="22" rx="11" fill="#0d1117" stroke="#f0a500" stroke-width="1"/>
+  <text x="260.5" y="287" font-size="10" fill="#f0a500" text-anchor="middle">ICS / OT</text>
+
+  <text x="72" y="388" font-size="11" fill="#7d8590" letter-spacing="2.5">CYBERSECURITYOS.NET</text>
+
+  <!-- Story cards -->
+  <rect x="476" y="58" width="256" height="70" rx="7" fill="#0d1117" stroke="#00cc6a" stroke-width="1"/>
+  <rect x="476" y="58" width="4" height="70" fill="#00cc6a"/>
+  <text x="490" y="77" font-size="8" fill="#00cc6a" letter-spacing="1" font-weight="700">FBI · AI ATTACKS</text>
+  <text x="490" y="95" font-size="12.5" fill="#e6edf3" font-weight="600">AI Attack Frameworks</text>
+  <text x="490" y="115" font-size="9.5" fill="#9aa4af">Gov and infra targeted</text>
+  <rect x="476" y="138" width="256" height="70" rx="7" fill="#0d1117" stroke="#ff5f56" stroke-width="1"/>
+  <rect x="476" y="138" width="4" height="70" fill="#ff5f56"/>
+  <text x="490" y="157" font-size="8" fill="#ff5f56" letter-spacing="1" font-weight="700">CISA · KEV</text>
+  <text x="490" y="175" font-size="12.5" fill="#e6edf3" font-weight="600">PingIDM, Azure APIM</text>
+  <text x="490" y="195" font-size="9.5" fill="#9aa4af">Plus Acronis Backup</text>
+  <rect x="476" y="218" width="256" height="70" rx="7" fill="#0d1117" stroke="#f0a500" stroke-width="1"/>
+  <rect x="476" y="218" width="4" height="70" fill="#f0a500"/>
+  <text x="490" y="237" font-size="8" fill="#f0a500" letter-spacing="1" font-weight="700">ICS · CODESYS</text>
+  <text x="490" y="255" font-size="12.5" fill="#e6edf3" font-weight="600">~40 CODESYS Bugs</text>
+  <text x="490" y="275" font-size="9.5" fill="#9aa4af">CVSS 9.8 pre-auth flaw</text>
+  <rect x="476" y="298" width="256" height="70" rx="7" fill="#0d1117" stroke="#00ff88" stroke-width="1"/>
+  <rect x="476" y="298" width="4" height="70" fill="#00ff88"/>
+  <text x="490" y="317" font-size="8" fill="#00ff88" letter-spacing="1" font-weight="700">CRYPTO · PQC</text>
+  <text x="490" y="335" font-size="12.5" fill="#e6edf3" font-weight="600">Crypto Weaknesses</text>
+  <text x="490" y="355" font-size="9.5" fill="#9aa4af">Chrome P-256 cutoff Mar 15</text>
+</svg>
