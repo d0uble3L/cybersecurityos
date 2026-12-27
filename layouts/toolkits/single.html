@@ -1,5 +1,7 @@
 {{ define "main" }}
 {{ $buy := .Params.gumroad }}
+{{ if not $buy }}{{ errorf "toolkit %q has no gumroad URL in its front matter: every buy button on the page would be empty" .File.Path }}{{ end }}
+{{ $price := partial "toolkit-price.html" . }}
 <article class="os-wrap">
   <header class="tk-hero">
     <div>
@@ -8,8 +10,9 @@
       <p>{{ .Params.tagline }}</p>
       <p class="os-row-meta">Made for {{ .Params.audience }}</p>
       <div class="os-actions">
-        <a class="os-btn os-btn-primary" href="{{ $buy }}">Buy from {{ strings.TrimPrefix "From " .Params.priceFrom }}</a>
-        <a class="os-btn" href="#versions">Compare versions</a>
+        <a class="os-btn os-btn-primary" href="{{ $buy }}">Buy{{ with $price }} from {{ . }}{{ end }}</a>
+        {{/* #versions only exists when there are tiers; with one there is nothing to compare */}}
+        {{ with .Params.tiers }}{{ if gt (len .) 1 }}<a class="os-btn" href="#versions">Compare versions</a>{{ end }}{{ end }}
       </div>
     </div>
     {{ with .Resources.GetMatch "cover.*" }}

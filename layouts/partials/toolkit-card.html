@@ -3,5 +3,5 @@
   {{ with .Resources.GetMatch "square.*" }}<img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="" loading="lazy">{{ end }}
   <span class="tk-card-name">{{ .Title }}</span>
   <span class="tk-card-text">{{ .Params.tagline }}</span>
-  <span class="tk-card-price">From {{ strings.TrimPrefix "From " .Params.priceFrom }}</span>
+  {{ with partial "toolkit-price.html" . }}<span class="tk-card-price">From {{ . }}</span>{{ end }}
 </a>
