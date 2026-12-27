@@ -9,9 +9,9 @@
     <li><a href="{{ .Page.RelPermalink }}">{{ .Page.Title }}</a></li>
     {{ end }}{{ end }}
   </ul>
-  <ul class="os-rows os-archive">
-    {{ range .Paginator.Pages }}{{ .Render "summary" }}{{ end }}
-  </ul>
+  <div class="os-card-grid">
+    {{ range .Paginator.Pages }}{{ partial "post-card.html" . }}{{ end }}
+  </div>
   {{ template "_internal/pagination.html" . }}
   {{ else }}
   {{/* Standalone sections such as About, Contact and Docs */}}

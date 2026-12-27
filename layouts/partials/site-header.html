@@ -1,7 +1,7 @@
 {{/* Site header — overrides themes/ananke/layouts/partials/site-header.html */}}
 <header class="os-header">
   <nav class="os-nav os-wrap" aria-label="Main">
-    <a href="{{ site.Home.RelPermalink }}" class="os-nav-brand">{{ site.Title }}</a>
+    <a href="{{ site.Home.RelPermalink }}" class="os-nav-brand"><span class="os-nav-prompt" aria-hidden="true">~/</span>{{ site.Title }}<span class="os-cursor" aria-hidden="true"></span></a>
     <button class="os-nav-toggle" type="button" aria-expanded="false" aria-controls="os-nav-links">Menu</button>
     <ul class="os-nav-links" id="os-nav-links">
       {{ range site.Menus.main }}
@@ -19,6 +19,7 @@
 {{ $ownTitle := or .IsHome (eq .Kind "404") (and .IsPage (in (slice "posts" "guides" "toolkits" "founding-member" "stay") .Type)) (in (slice "labs-landing" "spectra-landing" "labs-doc" "spectra-doc") .Layout) }}
 {{ if and .Title (not $ownTitle) }}
 <div class="os-page-header os-wrap">
+  <p class="os-path" aria-hidden="true">~{{ .RelPermalink | strings.TrimSuffix "/" }}</p>
   <h1>{{ .Title }}</h1>
   {{ with .Params.intro | default .Params.description }}<p>{{ . }}</p>{{ end }}
 </div>

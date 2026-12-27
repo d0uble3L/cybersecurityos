@@ -1,9 +1,9 @@
 {{ define "main" }}
 <div class="os-page-body os-wrap">
   {{ with .Content }}<div class="os-section-intro">{{ . }}</div>{{ end }}
-  <ul class="os-rows os-archive">
-    {{ range .Paginator.Pages }}{{ .Render "summary" }}{{ end }}
-  </ul>
+  <div class="os-card-grid">
+    {{ range .Paginator.Pages }}{{ partial "post-card.html" . }}{{ end }}
+  </div>
   {{ template "_internal/pagination.html" . }}
 </div>
 {{ end }}

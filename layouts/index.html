@@ -1,55 +1,42 @@
 {{ define "main" }}
 {{ $nl := site.Params.newsletter | default dict }}
 {{ $posts := where site.RegularPages "Section" "posts" }}
-{{/* Weekly issues are the dated os-weekly-YYYY-MM-DD posts; everything else is an article */}}
-{{ $issues := where $posts "File.ContentBaseName" "like" `^os-weekly-\d{4}` }}
-{{ $articles := $posts | complement $issues }}
 
-<div class="os-wrap">
-  <section class="os-home-top">
-    <div>
-      <h1 class="os-home-title">The week in security, and what to do about it</h1>
-      <p class="os-home-intro">
-        {{ $nl.name }} is a free Sunday email covering what attackers are exploiting,
-        how it worked, and what to check in your own environment.
-      </p>
-      <p class="os-home-intro">
-        I'm <a href="/about/">Michael Tayo</a>, a Security Engineering Manager and part-time
-        vCISO. I write it for people who run security, and people working their way in.
-      </p>
-      {{ partial "signup-form.html" (dict
-        "formID" $nl.heroformid
-        "placement" "hero"
-        "confirm" $nl.heroconfirmemail
-        "fine" (printf "Free. %s subscribers. Unsubscribe in one click." $nl.subscribers)
-      ) }}
+<section class="os-hero">
+  <div class="os-hero-glow" aria-hidden="true"></div>
+  <div class="os-hero-content">
+    <p class="os-hero-eyebrow">// Security Intelligence · Weekly OS</p>
+    <h1 class="os-hero-title">
+      Built for Security Engineers.<br>
+      Powered by <em>Systems Thinking</em>.
+    </h1>
+    <p class="os-hero-desc">
+      Mental models, leadership frameworks, and threat intelligence for CISOs,
+      security engineers, and the next generation of cyber leaders.
+    </p>
+    {{ partial "signup-form.html" (dict
+      "formID" $nl.heroformid
+      "placement" "hero"
+      "confirm" $nl.heroconfirmemail
+      "pitch" (printf "%s lands %s — join %s security engineers and leaders." $nl.name $nl.cadence $nl.subscribers)
+      "fine" (printf "Free · %s · unsubscribe in one click" $nl.cadence)
+    ) }}
+    <div class="os-hero-actions">
+      <a href="/posts/" class="os-btn">Read the OS →</a>
+      <a href="/docs/" class="os-btn">View Docs</a>
     </div>
-    {{ with index $issues 0 }}{{ partial "home-latest-issue.html" . }}{{ end }}
-  </section>
-</div>
+    {{ partial "home-stats.html" . }}
+  </div>
+</section>
 
 <section class="os-section" aria-labelledby="home-articles">
   <div class="os-wrap">
     <div class="os-section-head">
-      <h2 id="home-articles">Recent articles</h2>
-      <a href="/posts/">All posts</a>
+      <h2 id="home-articles">Recent posts</h2>
+      <a href="/posts/">View all →</a>
     </div>
-    <div class="os-lead-grid">
-      {{ with index $articles 0 }}
-      <article class="os-lead">
-        <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
-        {{ with .Description | default (.Summary | plainify | truncate 180) }}<p>{{ . }}</p>{{ end }}
-        <p class="os-row-meta">{{ partial "post-meta.html" . }}</p>
-      </article>
-      {{ end }}
-      <ul class="os-rows">
-        {{ range first 4 (after 1 $articles) }}
-        <li class="os-row">
-          <h3 class="os-row-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
-          <p class="os-row-meta">{{ partial "post-meta.html" . }}</p>
-        </li>
-        {{ end }}
-      </ul>
+    <div class="os-card-grid">
+      {{ range first 6 $posts }}{{ partial "post-card.html" . }}{{ end }}
     </div>
   </div>
 </section>
@@ -73,7 +60,6 @@
 </section>
 {{ end }}
 
-{{ partial "home-kev.html" . }}
 {{ partial "home-products.html" . }}
 
 <section class="os-section" aria-labelledby="home-about">
