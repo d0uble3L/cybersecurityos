@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif">
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#21262d" stroke-width="0.7"/>
+    </pattern>
+  </defs>
+
+  <rect width="800" height="420" fill="#0d1117"/>
+  <rect width="800" height="420" fill="url(#grid)"/>
+  <rect x="0" y="0" width="800" height="4" fill="#00ff88"/>
+  <rect x="52" y="56" width="4" height="254" rx="2" fill="#00ff88"/>
+
+  <!-- Chip and date -->
+  <rect x="72" y="56" width="106" height="22" rx="11" fill="#0d1117" stroke="#00ff88" stroke-width="1"/>
+  <text x="125" y="71" font-size="9.5" fill="#00ff88" text-anchor="middle" letter-spacing="2" font-weight="600">OS-WEEKLY</text>
+  <text x="188" y="71" font-size="9.5" fill="#7d8590" letter-spacing="1">NOV 8, 2026</text>
+
+  <!-- Title -->
+  <text x="72" y="128" font-size="24" fill="#e6edf3" font-weight="800" letter-spacing="-0.5">A $133M Bank Heist,</text>
+  <text x="72" y="166" font-size="24" fill="#e6edf3" font-weight="800" letter-spacing="-0.5">Zero-Click Phones &amp;</text>
+  <text x="72" y="204" font-size="24" fill="#00ff88" font-weight="800" letter-spacing="-0.5">Leaky AI Settings</text>
+  <rect x="72" y="222" width="280" height="2" rx="1" fill="#21262d"/>
+  <text x="72" y="250" font-size="14" fill="#9aa4af">When the trusted path becomes the way in.</text>
+
+  <!-- Tags -->
+  <rect x="72" y="272" width="83" height="22" rx="11" fill="#0d1117" stroke="#00cc6a" stroke-width="1"/>
+  <text x="113.5" y="287" font-size="10" fill="#00cc6a" text-anchor="middle">Third-Party</text>
+  <rect x="165" y="272" width="57" height="22" rx="11" fill="#0d1117" stroke="#ff5f56" stroke-width="1"/>
+  <text x="193.5" y="287" font-size="10" fill="#ff5f56" text-anchor="middle">Mobile</text>
+  <rect x="232" y="272" width="83" height="22" rx="11" fill="#0d1117" stroke="#f0a500" stroke-width="1"/>
+  <text x="273.5" y="287" font-size="10" fill="#f0a500" text-anchor="middle">AI Security</text>
+
+  <text x="72" y="388" font-size="11" fill="#7d8590" letter-spacing="2.5">CYBERSECURITYOS.NET</text>
+
+  <!-- Story cards -->
+  <rect x="476" y="58" width="256" height="70" rx="7" fill="#0d1117" stroke="#00cc6a" stroke-width="1"/>
+  <rect x="476" y="58" width="4" height="70" fill="#00cc6a"/>
+  <text x="490" y="77" font-size="8" fill="#00cc6a" letter-spacing="1" font-weight="700">FRAUD · VENDOR</text>
+  <text x="490" y="95" font-size="12.5" fill="#e6edf3" font-weight="600">Crédit Mutuel Arkéa</text>
+  <text x="490" y="115" font-size="9.5" fill="#9aa4af">Up to $133M via service provider</text>
+  <rect x="476" y="138" width="256" height="70" rx="7" fill="#0d1117" stroke="#ff5f56" stroke-width="1"/>
+  <rect x="476" y="138" width="4" height="70" fill="#ff5f56"/>
+  <text x="490" y="157" font-size="8" fill="#ff5f56" letter-spacing="1" font-weight="700">ZERO-CLICK · MOBILE</text>
+  <text x="490" y="175" font-size="12.5" fill="#e6edf3" font-weight="600">N-Day Watering Holes</text>
+  <text x="490" y="195" font-size="9.5" fill="#9aa4af">iOS &amp; Android, patch now</text>
+  <rect x="476" y="218" width="256" height="70" rx="7" fill="#0d1117" stroke="#f0a500" stroke-width="1"/>
+  <rect x="476" y="218" width="4" height="70" fill="#f0a500"/>
+  <text x="490" y="237" font-size="8" fill="#f0a500" letter-spacing="1" font-weight="700">SECRETS · AI TOOLS</text>
+  <text x="490" y="255" font-size="12.5" fill="#e6edf3" font-weight="600">Claude Code Settings</text>
+  <text x="490" y="275" font-size="9.5" fill="#9aa4af">Secrets in 1,122 public repos</text>
+  <rect x="476" y="298" width="256" height="70" rx="7" fill="#0d1117" stroke="#00ff88" stroke-width="1"/>
+  <rect x="476" y="298" width="4" height="70" fill="#00ff88"/>
+  <text x="490" y="317" font-size="8" fill="#00ff88" letter-spacing="1" font-weight="700">BOTNET · IOT</text>
+  <text x="490" y="335" font-size="12.5" fill="#e6edf3" font-weight="600">1.3M TV Boxes</text>
+  <text x="490" y="355" font-size="9.5" fill="#9aa4af">Proxy botnet dismantled</text>
+</svg>

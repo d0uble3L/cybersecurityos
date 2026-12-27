@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif">
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#21262d" stroke-width="0.7"/>
+    </pattern>
+  </defs>
+
+  <rect width="800" height="420" fill="#0d1117"/>
+  <rect width="800" height="420" fill="url(#grid)"/>
+  <rect x="0" y="0" width="800" height="4" fill="#00ff88"/>
+  <rect x="52" y="56" width="4" height="254" rx="2" fill="#00ff88"/>
+
+  <!-- Chip and date -->
+  <rect x="72" y="56" width="106" height="22" rx="11" fill="#0d1117" stroke="#00ff88" stroke-width="1"/>
+  <text x="125" y="71" font-size="9.5" fill="#00ff88" text-anchor="middle" letter-spacing="2" font-weight="600">OS-WEEKLY</text>
+  <text x="188" y="71" font-size="9.5" fill="#7d8590" letter-spacing="1">DEC 27, 2026</text>
+
+  <!-- Title -->
+  <text x="72" y="128" font-size="24" fill="#e6edf3" font-weight="800" letter-spacing="-0.5">Stolen App Secrets,</text>
+  <text x="72" y="166" font-size="24" fill="#e6edf3" font-weight="800" letter-spacing="-0.5">a Breach That Came</text>
+  <text x="72" y="204" font-size="24" fill="#00ff88" font-weight="800" letter-spacing="-0.5">Back &amp; 6 New KEVs</text>
+  <rect x="72" y="222" width="280" height="2" rx="1" fill="#21262d"/>
+  <text x="72" y="250" font-size="14" fill="#9aa4af">Valid credentials aren't trusted ones.</text>
+
+  <!-- Tags -->
+  <rect x="72" y="272" width="120" height="22" rx="11" fill="#0d1117" stroke="#00cc6a" stroke-width="1"/>
+  <text x="132.0" y="287" font-size="10" fill="#00cc6a" text-anchor="middle">Non-Human Identity</text>
+  <rect x="202" y="272" width="62" height="22" rx="11" fill="#0d1117" stroke="#ff5f56" stroke-width="1"/>
+  <text x="233.0" y="287" font-size="10" fill="#ff5f56" text-anchor="middle">Secrets</text>
+  <rect x="274" y="272" width="99" height="22" rx="11" fill="#0d1117" stroke="#f0a500" stroke-width="1"/>
+  <text x="323.5" y="287" font-size="10" fill="#f0a500" text-anchor="middle">Exploited CVEs</text>
+
+  <text x="72" y="388" font-size="11" fill="#7d8590" letter-spacing="2.5">CYBERSECURITYOS.NET</text>
+
+  <!-- Story cards -->
+  <rect x="476" y="58" width="256" height="70" rx="7" fill="#0d1117" stroke="#00cc6a" stroke-width="1"/>
+  <rect x="476" y="58" width="4" height="70" fill="#00cc6a"/>
+  <text x="490" y="77" font-size="8" fill="#00cc6a" letter-spacing="1" font-weight="700">IDENTITY · ENTRA</text>
+  <text x="490" y="95" font-size="12.5" fill="#e6edf3" font-weight="600">Storm-3429 App Secrets</text>
+  <text x="490" y="115" font-size="9.5" fill="#9aa4af">Ivanti app secrets abused</text>
+  <rect x="476" y="138" width="256" height="70" rx="7" fill="#0d1117" stroke="#ff5f56" stroke-width="1"/>
+  <rect x="476" y="138" width="4" height="70" fill="#ff5f56"/>
+  <text x="490" y="157" font-size="8" fill="#ff5f56" letter-spacing="1" font-weight="700">BREACH · CI/CD</text>
+  <text x="490" y="175" font-size="12.5" fill="#e6edf3" font-weight="600">ScyllaDB Re-Entry</text>
+  <text x="490" y="195" font-size="9.5" fill="#9aa4af">Deleted keys still worked</text>
+  <rect x="476" y="218" width="256" height="70" rx="7" fill="#0d1117" stroke="#f0a500" stroke-width="1"/>
+  <rect x="476" y="218" width="4" height="70" fill="#f0a500"/>
+  <text x="490" y="237" font-size="8" fill="#f0a500" letter-spacing="1" font-weight="700">EXPLOITED · CISA</text>
+  <text x="490" y="255" font-size="12.5" fill="#e6edf3" font-weight="600">6 New KEV Entries</text>
+  <text x="490" y="275" font-size="9.5" fill="#9aa4af">ServiceNow, iOS, CatDV</text>
+  <rect x="476" y="298" width="256" height="70" rx="7" fill="#0d1117" stroke="#00ff88" stroke-width="1"/>
+  <rect x="476" y="298" width="4" height="70" fill="#00ff88"/>
+  <text x="490" y="317" font-size="8" fill="#00ff88" letter-spacing="1" font-weight="700">DNS · DNSSEC</text>
+  <text x="490" y="335" font-size="12.5" fill="#e6edf3" font-weight="600">Right Sig, Wrong Zone</text>
+  <text x="490" y="355" font-size="9.5" fill="#9aa4af">Forged answers pass checks</text>
+</svg>
