@@ -10,7 +10,7 @@
       <li><a href="{{ .RelPermalink }}">
         <span class="os-price-name">{{ .Title }}</span>
         <span class="os-price-text">{{ .Params.tagline }}</span>
-        <span class="os-price">From {{ strings.TrimPrefix "From " .Params.priceFrom }}</span>
+        {{ with partial "toolkit-price.html" . }}<span class="os-price">From {{ . }}</span>{{ end }}
       </a></li>
       {{ end }}{{ end }}
       {{ range site.Params.storeproducts }}

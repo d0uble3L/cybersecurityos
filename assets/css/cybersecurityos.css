@@ -433,6 +433,16 @@ pre {
   padding-top: 0.2rem;
   color: var(--os-muted);
 }
+/* A section's own text (About, Contact, Docs; /posts/features/ above its list) */
+.os-section-prose {
+  max-width: var(--os-read);
+  margin-top: 0;
+}
+.os-section-prose + .os-filters {
+  margin-top: 2.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--os-rule);
+}
 .os-filters {
   display: flex;
   flex-wrap: wrap;
