@@ -11,7 +11,8 @@
       <p class="os-row-meta">Made for {{ .Params.audience }}</p>
       <div class="os-actions">
         <a class="os-btn os-btn-primary" href="{{ $buy }}">Buy{{ with $price }} from {{ . }}{{ end }}</a>
-        <a class="os-btn" href="#versions">Compare versions</a>
+        {{/* #versions only exists when there are tiers; with one there is nothing to compare */}}
+        {{ with .Params.tiers }}{{ if gt (len .) 1 }}<a class="os-btn" href="#versions">Compare versions</a>{{ end }}{{ end }}
       </div>
     </div>
     {{ with .Resources.GetMatch "cover.*" }}
