@@ -1,8 +1,0 @@
-{{/* One post in an archive or related list: date, title, description. */}}
-<li class="os-row">
-  <div class="os-row-date"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format "Jan 2, 2006" }}</time></div>
-  <div>
-    <h2 class="os-row-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
-    <p class="os-row-text">{{ .Description | default (.Summary | plainify | truncate 180) }}</p>
-  </div>
-</li>

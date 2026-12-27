@@ -78,12 +78,20 @@ author = "Michael Tayo"
   price = "$9"
   url = "https://cybersecurityos.gumroad.com/l/ai-prompt-cybersecurity-guide"
 
-# CISA KEV table on the homepage (layouts/partials/home-kev.html).
+# Threat console on the homepage (layouts/partials/home-stats.html).
 # Numbers are fetched from these feeds on every build; the deploy
 # workflow rebuilds daily so they stay current.
 [params.stats]
+  nvdURL = "https://services.nvd.nist.gov/rest/json/cves/2.0"
   kevURL = "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
-  windowDays = 30          # trend window
+  windowDays = 30          # CVE / KEV trend window
+  vendorWindowDays = 90    # "Most-Exploited Vendor" window
+  weeklyCategory = "OS Weekly"
+  focusExclude = ["OS Weekly"]   # categories that are formats, not topics
+
+# Shown, marked as last known, only if a feed is unreachable at build time
+[params.stats.fallback]
+  cvesPerDay = 131   # 2025 NVD daily average
 
 
 # X (Twitter) pixel base code (layouts/partials/x-pixel.html). Loads with the

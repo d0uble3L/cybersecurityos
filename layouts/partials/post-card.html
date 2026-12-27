@@ -1,0 +1,17 @@
+{{/* One post in a card grid (homepage, archives). Context: a page. */}}
+{{ $url := partial "func/GetFeaturedImage.html" . }}
+{{ $res := partial "func/GetFeaturedImageObject.html" . }}
+{{/* Label: first category (e.g. "OS Weekly"), else the section */}}
+{{ $label := .CurrentSection.Title | default .Section }}
+{{ with .GetTerms "categories" }}{{ $label = (index . 0).LinkTitle }}{{ end }}
+<article class="os-card">
+  <a href="{{ .RelPermalink }}" tabindex="-1" aria-hidden="true"{{ if not (or $res $url) }} class="os-card-img os-card-img--placeholder"{{ end }}>
+    {{- if or $res $url }}{{ partial "func/ResponsiveImage.html" (dict "resource" $res "url" $url "alt" "" "class" "os-card-img") }}{{ else }}<span>{{ $label }}</span>{{ end -}}
+  </a>
+  <div class="os-card-body">
+    <p class="os-card-section">{{ $label }}</p>
+    <h3 class="os-card-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+    <p class="os-card-excerpt">{{ .Description | default (.Summary | plainify) | truncate 140 }}</p>
+    <p class="os-card-footer os-card-date">{{ .Date | time.Format "Jan 2, 2006" }} · {{ .ReadingTime }} min read</p>
+  </div>
+</article>
