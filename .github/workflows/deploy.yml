@@ -104,3 +104,25 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
+      # Cloudflare keeps pages for 2 hours, so without this new posts show up late.
+      # CLOUDFLARE_PURGE_TOKEN needs only Zone > Cache Purge on cybersecurityos.net.
+      # A missing token or failed purge never fails the deploy.
+      - name: Clear the Cloudflare cache
+        env:
+          CLOUDFLARE_PURGE_TOKEN: ${{ secrets.CLOUDFLARE_PURGE_TOKEN }}
+          ZONE_ID: 1f5f42431f4ccde39ca108080187df61
+        run: |
+          if [ -z "$CLOUDFLARE_PURGE_TOKEN" ]; then
+            echo "::notice::CLOUDFLARE_PURGE_TOKEN is not set, so the cache was not cleared."
+            exit 0
+          fi
+          sleep 15 # let GitHub Pages finish switching to the new version
+          if curl -sS --fail-with-body --retry 3 --max-time 30 -X POST \
+            "https://api.cloudflare.com/client/v4/zones/$ZONE_ID/purge_cache" \
+            -H "Authorization: Bearer $CLOUDFLARE_PURGE_TOKEN" \
+            -H "Content-Type: application/json" \
+            --data '{"purge_everything":true}'; then
+            echo "Cloudflare cache cleared."
+          else
+            echo "::warning::Could not clear the Cloudflare cache. Check CLOUDFLARE_PURGE_TOKEN."
+          fi
