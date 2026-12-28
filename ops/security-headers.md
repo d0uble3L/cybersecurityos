@@ -36,18 +36,18 @@ Repository → Settings → Pages → check **Enforce HTTPS**. This redirects
 ## 3. Content-Security-Policy
 
 Start in **report-only** mode: the site loads Kit forms, Disqus,
-Formspree and the X pixel, and has inline scripts, so a strict policy will break things if
+Turnstile and the X pixel, and has inline scripts, so a strict policy will break things if
 it's enforced straight away. A starting point:
 
 ```text
 default-src 'self';
-script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cybersecurityos.kit.com https://f.convertkit.com https://*.disqus.com https://*.disquscdn.com https://static.ads-twitter.com;
+script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cybersecurityos.kit.com https://f.convertkit.com https://*.disqus.com https://*.disquscdn.com https://static.ads-twitter.com https://challenges.cloudflare.com;
 style-src 'self' 'unsafe-inline' https://*.disquscdn.com;
 font-src 'self';
 img-src 'self' data: https:;
 connect-src 'self' https://app.kit.com https://*.kit.com https://*.convertkit.com https://*.disqus.com https://analytics.twitter.com https://t.co https://*.x.com;
-frame-src https://disqus.com https://*.disqus.com;
-form-action 'self' https://app.kit.com https://formspree.io;
+frame-src https://disqus.com https://*.disqus.com https://challenges.cloudflare.com;
+form-action 'self' https://app.kit.com;
 frame-ancestors 'self';
 base-uri 'self';
 object-src 'none';

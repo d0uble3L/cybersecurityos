@@ -51,6 +51,13 @@ author = "Michael Tayo"
   heroConfirmEmail = false
   footerConfirmEmail = true
 
+# Contact form (layouts/shortcodes/form-contact.html, handled by workers/contact).
+# The sitekey is public; the matching secret lives in Cloudflare.
+[params.contactForm]
+  endpoint = "/api/contact"
+  turnstileSitekey = "0x4AAAAAAFv8C6uyTH2Es8VK"
+  email = "hello@cybersecurityos.net"
+
 # Membership page (layouts/founding-member/single.html). Keep in line with the
 # "OS Member" prices on Gumroad.
 [params.membership]

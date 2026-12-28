@@ -1,7 +1,63 @@
-{{/* Contact form: overrides the Ananke shortcode. Pass the Formspree URL as "action". */}}
-<form accept-charset="UTF-8" action="{{ .Get "action" }}" method="POST">
-  <div class="os-field"><label for="name">Your name</label><input type="text" id="name" name="name" autocomplete="name" required></div>
-  <div class="os-field"><label for="email">Email address</label><input type="email" id="email" name="email" autocomplete="email" required></div>
-  <div class="os-field"><label for="message">Message</label><textarea id="message" name="message" rows="7" required></textarea></div>
-  <div class="os-actions"><button class="os-btn os-btn-primary" type="submit">Send message</button></div>
+{{/* Contact form: overrides the Ananke shortcode. Posts to the cybersecurityos-contact Worker
+     (workers/contact), which checks Turnstile and emails the message. Settings are in
+     [params.contactForm] in hugo.toml. */}}
+{{- $cfg := site.Params.contactForm -}}
+<form id="contact-form" accept-charset="UTF-8" action="{{ $cfg.endpoint }}" method="POST">
+  <div class="os-field"><label for="name">Your name</label><input type="text" id="name" name="name" autocomplete="name" maxlength="100" required></div>
+  <div class="os-field"><label for="email">Email address</label><input type="email" id="email" name="email" autocomplete="email" maxlength="254" required></div>
+  <div class="os-field"><label for="message">Message</label><textarea id="message" name="message" rows="7" maxlength="5000" required></textarea></div>
+  <div class="os-field" id="contact-turnstile" data-sitekey="{{ $cfg.turnstileSitekey }}"></div>
+  <div class="os-actions"><button class="os-btn os-btn-primary" type="submit" disabled>Send message</button></div>
+  <noscript><p class="os-signup-fine">This form needs JavaScript.</p></noscript>
 </form>
+<p class="os-signup-status" id="contact-status" role="status" tabindex="-1" hidden></p>
+<p class="os-signup-fine">Form not working? Email <a href="mailto:{{ $cfg.email }}">{{ $cfg.email }}</a>.</p>
+<script>
+(function () {
+  var form = document.getElementById("contact-form");
+  var box = document.getElementById("contact-turnstile");
+  var status = document.getElementById("contact-status");
+  var button = form.querySelector("button");
+  var widget;
+
+  function say(text) {
+    status.textContent = text;
+    status.hidden = false;
+    status.focus();
+  }
+
+  window.osContactTurnstile = function () {
+    widget = window.turnstile.render(box, {
+      sitekey: box.dataset.sitekey,
+      action: "contact",
+      theme: "dark",
+    });
+  };
+
+  button.disabled = false;
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+    var token = widget !== undefined && window.turnstile.getResponse(widget);
+    if (!token) {
+      say("The spam check hasn't finished yet. Wait a moment, then try again.");
+      return;
+    }
+    button.disabled = true;
+    fetch(form.action, { method: "POST", body: new FormData(form) })
+      .then(function (res) {
+        return res.json().catch(function () { return {}; }).then(function (data) {
+          if (!res.ok || !data.ok) throw new Error(data.error || "Your message could not be sent.");
+          form.hidden = true;
+          say("Thanks. Your message has been sent.");
+        });
+      })
+      .catch(function (err) {
+        say(err instanceof TypeError ? "Your message could not be sent. Check your connection and try again." : err.message);
+        // Tokens are single use, so a retry needs a new one.
+        window.turnstile.reset(widget);
+        button.disabled = false;
+      });
+  });
+})();
+</script>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&amp;onload=osContactTurnstile" async defer></script>

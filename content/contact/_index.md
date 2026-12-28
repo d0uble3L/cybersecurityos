@@ -21,8 +21,4 @@ As a part-time vCISO I help startups and small businesses with security strategy
 
 This form comes straight to me. Please use it to report a security issue with this site, too.
 
-<!-- markdownlint-disable MD034 -->
-
-{{< form-contact action="https://formspree.io/f/xrbznpkl" >}}
-
-<!-- markdownlint-enable MD034 -->
+{{< form-contact >}}
